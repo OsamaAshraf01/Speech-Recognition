@@ -7,337 +7,298 @@ transition: slide-left
 title: Speech Recognition
 class: 'text-center'
 mdc: true
-lecture: 11 - EnCodec
+lecture: 11 - Course Recap
 ---
 
 # Speech Recognition
-## Lecture 11: Neural Audio Codecs (EnCodec)
+## Lecture 11: Course Recap
 
 ---
-layout: top-title
+layout: top-title-two-cols
 color: sky-light
-align: lt
-title: Today
-slide_info: true
+columns: is-6
+align: l-lt-lt
+title: Foundations
 ---
 
 :: title ::
 
-# Agenda
+# 1 · Foundations &nbsp;<span class="text-base font-normal opacity-50">signals, spectrogram, MFCC</span>
 
-:: content ::
+:: left ::
 
-**Objectives**: by the end of this lecture you should be able to say what bit rate and fidelity mean and work a bit rate out, explain how EnCodec turns sound into integers and back, and say what each of its losses is for.
+<div class="rounded-xl border border-sky-300 bg-sky-50 px-4 py-2 text-sm">
 
-<div class="text-sm">
-
-- **EnCodec**: the goal, bits, the architecture, vector quantization, residual quantization, and the losses
+**The job**: turn a continuous pressure wave into a sequence of fixed-size vectors a model can read.
 
 </div>
 
-<AdmonitionType type='important'>
-One idea runs through the whole lecture: turn sound into integers. Small enough to send, simple enough for a model to write.
-</AdmonitionType>
+<div class="mt-2 text-xs leading-relaxed">
 
----
-layout: top-title
-color: light
-align: lt
-title: Where we are
-slide_info: true
----
-
-:: title ::
-
-# Sound In, Words Out. Now the Other Way.
-
-:: content ::
-
-<img src="./images/lec11_bridge.png" class="w-full" style="max-height: 300px; object-fit: contain;" />
-
-<div class="text-sm">
-
-Every model so far read sound and wrote words. Today the numbers in the middle are the product.
+- **Sampling**: $f_s$ fixes the ceiling: nothing above $f_s/2$ survives, and what is above comes back as **aliasing**. Quantization sets the noise floor.
+- **Framing**: speech is stationary only for a moment, so cut 25 ms frames every 10 ms. A **Hamming window** limits **spectral leakage**.
+- **Spectrum**: the DFT gives magnitudes per bin; stacked over time, the **spectrogram**. The window length is a **trade-off**: longer sharpens frequency, blurs time.
+- **Mel + log**: the **filterbank** pools bins the way hearing does; the **log** compresses the dynamic range.
+- **MFCC**: the **DCT** decorrelates the mel bands, **deltas** add motion.
 
 </div>
 
----
-layout: section
-title: EnCodec
-slide_info: true
----
+<div class="mt-2 text-xs opacity-60 border-t border-slate-300 pt-2">
 
-# Part 1
+Lectures 2 and 3 &nbsp;·&nbsp; J&M Ch. 15 (*Phonetics*)
 
-## EnCodec
+</div>
 
-Tokenizer: Sound in, integers out
+:: right ::
 
----
-layout: top-title
-color: light
-align: lt
-title: The goal
-slide_info: true
----
+<img src="./images/lec3_stages.png" class="w-full" style="height: 215px; object-fit: contain;" />
 
-:: title ::
+<div class="mt-2 rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-2 text-sm">
 
-# What EnCodec Is Trying To Do
-
-:: content ::
-
-EnCodec seeks to solve the challenge of achieving **very low bit rate** compression with **high fidelity**.
-
-<img src="./images/lec11_tradeoff.png" class="w-full" style="max-height: 210px; object-fit: contain;" />
-
-<div class="text-sm">
-
-- **Bit rate**: the amount of data used per unit of time.
-- **High fidelity**: when the compressed data is decompressed, the loss of sound quality is small.
-
-Fewer bits normally means worse sound. The whole paper is about getting both.
+**The takeaway** — one 2-second clip becomes a $198 \times 39$ array. Everything after it sees only this: $X = x_1 \ldots x_T$.
 
 </div>
 
 ---
-layout: top-title
-color: light
-align: lt
-title: One second in bits
-slide_info: true
----
-
-:: title ::
-
-# One Second of Sound, Priced in Bits
-
-:: content ::
-
-<img src="./images/lec11_bits.png" class="w-full" style="max-height: 290px; object-fit: contain;" />
-
-<div class="text-sm">
-
-A **bit** is one 0 or one 1. Sampling and rounding are from Lecture 2. Put the two together and you can price any sound.
-
-</div>
-
----
-layout: top-title
-color: light
-align: lt
-title: What a codec sends
-slide_info: true
----
-
-:: title ::
-
-# A Codec Sends 6,000 Bits Instead
-
-:: content ::
-
-<img src="./images/lec11_codec_bits.png" class="w-full" style="max-height: 275px; object-fit: contain;" />
-
-<div class="text-sm">
-
-It also has to be fast. EnCodec adds **13 ms** of delay and runs about **ten times faster than real time** on one CPU core.
-
-</div>
-
-<AdmonitionType type='important'>
-Three things make this hard. Picking the nearest codeword is a choice, and a choice has no gradient. One codebook is too coarse to rebuild good sound. And being close to the original is not the same as sounding right.
-</AdmonitionType>
-
----
-layout: top-title
-color: light
-align: lt
-title: Architecture
-slide_info: true
----
-
-:: title ::
-
-# The Architecture
-
-:: content ::
-
-<img src="./images/lec11_enc_dec.png" class="w-full" style="max-height: 310px; object-fit: contain;" />
-
-<div class="text-sm">
-
-Four blocks shrink the audio by **2 × 4 × 5 × 8 = 320**, so 24,000 samples a second become **75 vectors a second**. The decoder is the mirror image.
-
-</div>
-
-<div class="text-xs" style="opacity: 0.55">Défossez et al. (2022), <em>High Fidelity Neural Audio Compression</em>, Section 3.1</div>
-
----
-layout: top-title
-color: light
-align: lt
-title: Vector quantization
-slide_info: true
----
-
-:: title ::
-
-# Vector Quantization Is k-means
-
-:: content ::
-
-<img src="./images/lec11_quant.png" class="w-full" style="max-height: 290px; object-fit: contain;" />
-
-<div class="text-sm">
-
-The codebook holds 1,024 vectors. Keep the number of the nearest one, and a whole vector becomes **one integer**, worth $\log_2 1024 = 10$ bits.
-
-</div>
-
----
-layout: top-title
-color: light
-align: lt
-title: Straight-through
-slide_info: true
----
-
-:: title ::
-
-# The Nearest Codeword Has No Gradient
-
-:: content ::
-
-<img src="./images/lec10_ste.png" class="w-full" style="max-height: 200px; object-fit: contain;" />
-
-<div class="text-sm">
-
-Nudge the vector and the nearest centre does not move. So the gradient is zero. The **straight-through estimator** copies the gradient past the choice. One term keeps the encoder near the codeword it picked:
-
-$$\mathcal{L}_w = \sum_c \lVert z_c - q_c(z_c) \rVert^2$$
-
-The codebook gets no gradient. Each centre is a running average of the vectors that chose it.
-
-</div>
-
----
-layout: top-title
-color: light
-align: lt
-title: Residual VQ
-slide_info: true
----
-
-:: title ::
-
-# Residual Vector Quantization
-
-:: content ::
-
-<img src="./images/lec11_rvq_stages.png" class="w-full" style="max-height: 250px; object-fit: contain;" />
-
-<div class="text-sm">
-
-One codebook is too coarse. So quantize, subtract, and quantize what is left. Each stage adds 75 × 10 = **750 bits a second**, and the stage count is picked at random during training, so one model covers every row.
-
-| codebooks | 2 | 4 | 8 | 16 | 32 |
-|---|---|---|---|---|---|
-| bits a second | 1.5 k | 3 k | 6 k | 12 k | 24 k |
-
-</div>
-
----
-layout: top-title
+layout: top-title-two-cols
 color: amber-light
-align: lt
-title: Practice - quantize by hand
-slide_info: true
+columns: is-6
+align: l-lt-lt
+title: HMM
 ---
 
 :: title ::
 
-# Practice: Quantize One Vector by Hand (8 min)
+# 2 · Alignment and the HMM &nbsp;<span class="text-base font-normal opacity-50">forward and Viterbi</span>
 
-:: content ::
+:: left ::
 
-<img src="./images/lec11_rvq_hand.png" class="w-full" style="max-height: 205px; object-fit: contain;" />
+<div class="rounded-xl border border-sky-300 bg-sky-50 px-4 py-2 text-sm">
 
-<div class="text-sm">
+**The problem**: $T$ frames, $U$ labels, $T \gg U$, and nobody tells you which frame belongs to which label.
 
-<ol>
-<li v-click="1"> Which entry of codebook 1 is nearest to z? <span v-click="2" class="font-bold text-sky-600">Entry 1, at (3, 1).</span></li>
-<li v-click="3">What is left over? <span v-click="4" class="font-bold text-sky-600">(2.6, 1.8) − (3, 1) = (−0.4, 0.8).</span></li>
-<li v-click="5">Which entry of codebook 2 is nearest to the leftover? <span v-click="6" class="font-bold text-sky-600">Entry 1, at (−0.5, 0.5).</span></li>
-<li v-click="7">What did we rebuild, and how close is it? <span v-click="8" class="font-bold text-sky-600">(3, 1) + (−0.5, 0.5) = (2.5, 1.5). The true z was (2.6, 1.8), so the error fell from 0.89 to 0.32.</span></li>
-<li v-click="9">What did that cost, and what did we gain? <span v-click="10" class="font-bold text-sky-600">4 bits, 2 for each codebook of 4 entries. The two codebooks store 8 vectors but reach 4 × 4 = 16 points.</span></li>
-</ol>
+</div>
+
+<div class="mt-2 text-xs leading-relaxed">
+
+- **How bad**: a word of $P$ states over $T$ frames has $\binom{T-1}{P-1}$ alignments: about $1.4 \times 10^{15}$ for 300 frames and 9 states.
+- **The model**: an HMM $\lambda = (\pi, A, B)$ makes the alignment a **hidden state sequence**, under two assumptions: the next state depends only on the current one, the frame only on its state.
+- **Bayes' rule**: $\hat{W} = \arg\max_W P(X \mid W)\,P(W)$ combines the acoustic model with a language model over a lexicon search graph (decoded with **beam search**).
+- **Forward, $\Sigma$**: sum over every path on a trellis in $O(N^2T)$. **Viterbi, max**: best path + backpointers $\psi$; with a known transcript, **forced alignment**.
+
+</div>
+
+<div class="mt-2 text-xs opacity-60 border-t border-slate-300 pt-2">
+
+Lectures 4, 5 and 6 &nbsp;·&nbsp; Rabiner (1989)
+
+</div>
+
+:: right ::
+
+<img src="./images/lec5_sum_vs_max.png" class="w-full" style="height: 205px; object-fit: contain;" />
+
+<div class="mt-2 rounded-xl border border-rose-200 bg-rose-50 px-4 py-2 text-sm">
+
+**Sum and max answer different questions.** Word B wins on the **total** over its ten paths, but word A wins on the **single best** path. Use the forward algorithm to recognize, Viterbi to align.
 
 </div>
 
 ---
-layout: top-title
-color: light
-align: lt
-title: The losses
-slide_info: true
+layout: top-title-two-cols
+color: amber-light
+columns: is-6
+align: l-lt-lt
+title: GMM
 ---
 
 :: title ::
 
-# Every Loss Has One Job
+# 3 · The GMM &nbsp;<span class="text-base font-normal opacity-50">scoring a continuous frame</span>
 
-:: content ::
+:: left ::
 
-<img src="./images/lec11_arch_losses.png" class="w-full" style="max-height: 300px; object-fit: contain;" />
+<div class="rounded-xl border border-sky-300 bg-sky-50 px-4 py-2 text-sm">
 
-<div class="text-xs">
-
-| $\ell_t$ | $\ell_s$ | $\ell_g$ | $\ell_d$ | $\ell_w$ |
-|---|---|---|---|---|
-| samples close to the original | energy close, at 7 window sizes | fool the judge: sound real | trains the judge to tell real from fake | encoder stays near its codeword |
+**The gap**: $B$ was a table of symbol probabilities, but a real frame is a 39-D vector. It needs a **density**, not a lookup.
 
 </div>
 
-<div class="text-sm">
+<div class="mt-2 text-xs leading-relaxed">
 
-A sample-by-sample loss alone gives dull sound, because many waves fit the same 8 integers and the safest guess is their average.
+- **One Gaussian** measures distance from a centre in units of $\sigma$. It is a **density**, so it can exceed 1.
+- **A mixture** handles a sound said several ways: weights $c_k$ summing to 1 over several bumps.
+- **EM** fits it without labels: the **E-step** gives each frame a share of each bump, the **M-step** refits from those shares.
+- **Diagonal covariance** makes a 39-D bump a product of 39 one-dimensional ones.
+- **Training** alternates Viterbi alignment and GMM refitting.
+
+</div>
+
+<div class="mt-2 text-xs opacity-60 border-t border-slate-300 pt-2">
+
+Lectures 5 and 6
+
+</div>
+
+:: right ::
+
+<img src="./images/lec7_gmm_hmm.png" class="w-full" style="height: 195px; object-fit: contain;" />
+
+<div class="mt-2 rounded-xl border border-rose-200 bg-rose-50 px-4 py-2 text-sm">
+
+**The weak link.** The GMM is shallow and hand-built, and it scores each frame in isolation. Replace it with a neural network and the same HMM machinery still runs: the **hybrid DNN–HMM**.
 
 </div>
 
 ---
-layout: top-title
-color: light
-align: lt
-title: Summary
-slide_info: true
+layout: top-title-two-cols
+color: amber-light
+columns: is-6
+align: l-lt-lt
+title: CTC
 ---
 
 :: title ::
 
-# What to Take Away
+# 4 · CTC &nbsp;<span class="text-base font-normal opacity-50">training with no alignment at all</span>
 
-:: content ::
+:: left ::
 
-<div class="text-sm">
+<div class="rounded-xl border border-sky-300 bg-sky-50 px-4 py-2 text-sm">
 
-- **The goal** is a very low bit rate with high fidelity. Raw speech at 24 kHz costs 384 kbps; EnCodec costs 6 kbps.
-- **Vector quantization** is k-means on the encoder's output. The gradient is passed around the choice, and the codebook moves by running averages.
-- **Residual quantization** quantizes what the last codebook missed. Each stage adds 750 bits a second, and one model covers every bit rate.
-- **The losses**: samples close, energy close, sound real, real inside the judge, and stay near the codeword.
+**The idea**: stop fixing an alignment. Sum over all of them, and let the gradient decide.
 
 </div>
 
-<AdmonitionType type='important'>
-Reading: Défossez et al. (2022), <em>EnCodec</em>, Section 3.
-</AdmonitionType>
+<div class="mt-2 text-xs leading-relaxed">
+
+- **Blank**: one extra symbol, **ε**; the network emits one label per frame, blanks included.
+- **Collapse**: merge repeats, then delete blanks. Many paths collapse to the same transcript.
+- **The loss**: $P(y \mid X) = \sum_{\text{paths} \to y} P(\text{path} \mid X)$, by **forward-backward** on the CTC graph: the forward algorithm's trick on a different graph.
+- **Decoding**: greedy, or **prefix beam search** merging paths that collapse together, with optional **LM fusion**.
+- **The cost**: outputs are **conditionally independent** given $X$, so CTC carries no language model.
+
+</div>
+
+<div class="mt-2 text-xs opacity-60 border-t border-slate-300 pt-2">
+
+Lecture 7 &nbsp;·&nbsp; Graves et al. (2006)
+
+</div>
+
+:: right ::
+
+<img src="./images/lec7_collapse.png" class="w-full" style="height: 200px; object-fit: contain;" />
+
+<div class="mt-2 rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-2 text-sm">
+
+**No alignment and no lexicon.** The HMM needed a pronunciation and a state topology per word plus an alignment. CTC needs only the audio and its transcript.
+
+</div>
 
 ---
-layout: section
-title: Questions
-class: text-center
-slide_info: true
+layout: top-title-two-cols
+color: amber-light
+columns: is-6
+align: l-lt-lt
+title: Encoders and transducers
 ---
 
-# Learn More
+:: title ::
 
-[Défossez et al. (2022): EnCodec](https://arxiv.org/abs/2210.13438) · [van den Oord et al. (2017): VQ-VAE](https://arxiv.org/abs/1711.00937) · [EnCodec code](https://github.com/facebookresearch/encodec)
+# 5 · Encoders and Transducers &nbsp;<span class="text-base font-normal opacity-50">what makes $h$, and what reads it</span>
+
+:: left ::
+
+<div class="rounded-xl border border-sky-300 bg-sky-50 px-4 py-2 text-sm">
+
+**Two separate questions**: how do frames become representations $h_1 \ldots h_T$, and what turns those into text?
+
+</div>
+
+<div class="mt-2 text-xs leading-relaxed">
+
+- **The families**: **CNN** sees a local window, **BiLSTM** walks the sequence but cannot stream, **Transformer** attends everywhere at $O(T^2)$, the **Conformer** puts convolution inside the attention block.
+- **Making it practical**: **subsampling** cuts the frame rate before the costly layers (bounded by $T \ge U + R$); **causal or chunked masking** enables **streaming**.
+- **The transducer**: encoder + a **prediction network** over labels so far + a **joint network**. The next output is conditioned on previous outputs.
+
+</div>
+
+<div class="mt-2 text-xs opacity-60 border-t border-slate-300 pt-2">
+
+Lectures 8 and 9 &nbsp;·&nbsp; Gulati et al. (2020), Graves (2012)
+
+</div>
+
+:: right ::
+
+<img src="./images/lec9_ctc_vs_rnnt.png" class="w-full" style="height: 210px; object-fit: contain;" />
+
+<div class="mt-2 rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-2 text-sm">
+
+**One arrow is the whole difference.** CTC scores each letter from the audio alone. The transducer lets each letter also read the letters already emitted.
+
+</div>
+
+---
+layout: top-title-two-cols
+color: sky-light
+columns: is-6
+align: l-lt-lt
+title: Scale, supervision, and codecs
+---
+
+:: title ::
+
+# 6 · Scale, Supervision & Codecs &nbsp;<span class="text-base font-normal opacity-50">beyond clean labels & beyond ASR</span>
+
+:: left ::
+
+<div class="rounded-xl border border-sky-300 bg-sky-50 px-4 py-2 text-sm">
+
+**The data bottleneck**: clean human transcripts run out fast — especially outside English.
+
+</div>
+
+<div class="mt-2 text-xs leading-relaxed">
+
+- **Self-supervised speech** (**wav2vec 2.0**, **HuBERT**): pre-train on unlabeled audio via masked prediction, then fine-tune with a small labeled set + CTC.
+- **Weak supervision at scale** (**Whisper**): aggressively filter 680k hours of web audio/text, train a plain encoder-decoder with multitask tokens (`<|ar|>`, `<|transcribe|>`). Zero-shot robust, but its 30 s window causes silence hallucinations and boundary drift.
+- **Neural audio codecs** (**EnCodec**): quantize audio into discrete integers with **RVQ** + **STE** + spectral/adversarial losses — turning sound into tokens for **TTS** and **Speech LMs**.
+
+</div>
+
+<div class="mt-2 text-xs opacity-60 border-t border-slate-300 pt-2">
+
+Lectures 9 and 10 &nbsp;·&nbsp; Radford et al. (2023), Défossez et al. (2022)
+
+</div>
+
+:: right ::
+
+<img src="./images/lec11_bridge.png" class="w-full" style="height: 195px; object-fit: contain;" />
+
+<div class="mt-2 rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-2 text-sm">
+
+**Full circle to Lecture 1**: ASR turns audio into text; neural codecs turn audio into tokens so language models can speak back.
+
+</div>
+
+---
+layout: default
+title: The whole course in one picture
+---
+
+<div class="h-full flex flex-col justify-center px-1 pt-0 pb-1">
+
+<div class="text-base font-bold text-center leading-tight" style="color:#2E7BD6">Everything, in One Picture</div>
+
+<img src="./images/rev_bigpicture.png" class="w-full" style="height: 470px; object-fit: contain;" />
+
+<div class="text-xs text-center opacity-70 -mt-1">
+
+Foundations make $X$. The alignment problem is what every model after it answers, and both families answer with $\Sigma$ to train, $\max$ to decode.
+
+</div>
+
+</div>
