@@ -6,9 +6,9 @@ Rabiner (1989), Problems 2 and 3 and the section on continuous mixture densities
 
 ### Implementation 
 
-Use the Activity 6 cards and your own recordings. Compute features as in Assignment 3 (25 ms window, 10 ms hop) and drop the silent frames as in Assignment 4.
+Use the human k-means cards from Lecture 6 (Activity 1) and your own recordings. Compute features as in Assignment 3 (25 ms window, 10 ms hop) and drop the silent frames as in Assignment 4.
 
-1. **GMMs on the Activity 6 cards.** Use `sklearn.mixture.GaussianMixture` on the cards 1, 2, 3, 4, 5, 6, 12, 13, 14, 15 (reshape them to one column).
+1. **GMMs on the Lecture 6 k-means cards.** Use `sklearn.mixture.GaussianMixture` on the cards 1, 2, 3, 4, 5, 6, 12, 13, 14, 15 (reshape them to one column).
    - Fit a model with `n_components=2`. Report the means (`means_`), standard deviations (the square root of `covariances_`) and mixture weights (`weights_`). Compare the means with the last round of the human k-means from the lecture: (3.5, 13.5).
    - Plot a histogram of the cards with the two weighted Gaussians and their sum drawn on top.
    - Use `predict_proba` to get the shares of three new cards: 8, 9 and 10. Which group does each one join, and how sure is the model? Where between 9 and 10 do the shares cross 0.5?
@@ -20,9 +20,9 @@ Use the Activity 6 cards and your own recordings. Compute features as in Assignm
    - Plot $c_1$ against $c_2$ for the frames of both vowels, with the contours of the 2-component model of each vowel on top. Do the two vowels overlap?
    - Repeat with `covariance_type="full"` for $M = 2$ only. Does the accuracy change? Connect your answer to the diagonal vs. full covariance slide from the lecture.
 
-3. **Forced alignment.** Run [Montreal Forced Aligner](https://montreal-forced-aligner.readthedocs.io) on a recording of *salaam*. MFA writes its output as a TextGrid, a plain-text file that lists each word and phone with its start and end time. Read it in Python with the `textgrid` package (`pip install textgrid`), then use `librosa` to plot the waveform and spectrogram with the phone boundaries drawn as vertical lines.
+3. **Forced alignment.** Run [Montreal Forced Aligner](https://montreal-forced-aligner.readthedocs.io) (installed via Conda: `conda create -n aligner -c conda-forge montreal-forced-aligner`) on a recording of *salaam*. MFA writes its output as a TextGrid, a plain-text file that lists each word and phone with its start and end time. Read it in Python with the `textgrid` package (`pip install textgrid`), then use `librosa` to plot the waveform and spectrogram with the phone boundaries drawn as vertical lines.
    - Where does /l/ start? Compare it with human spectrogram guesses from Lecture 4 (Activity 1).
    - How long are /a/ and /aː/, in ms, and what is the ratio?
-   - If MFA's Arabic model is not available in your version, align an English sentence instead (`english_mfa`) and compare a short and a long vowel.
+   - **Fallbacks**: if MFA's Arabic model is not available in your version, align an English sentence instead (`english_mfa`) and compare a short and a long vowel. If you cannot install Conda/MFA on your machine, use `torchaudio`'s pip-only [forced alignment API](https://docs.pytorch.org/audio/stable/tutorials/forced_alignment_tutorial.html) (`torchaudio.functional.forced_align` with `WAV2VEC2_ASR_BASE_960H`) on a short English sentence and plot the character/word boundaries instead.
 
 4. **Explore.** Open `lectures/public/trellis.html` (Trellis Lab) in your browser. In the Sum vs Max tab, find your own pair of words that the forward score and the Viterbi score rank differently; do not use "Show me one". Report the observations and both words' settings, and explain in two sentences why the two scores disagree.

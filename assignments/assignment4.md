@@ -20,4 +20,4 @@ Use the *salaam* model from Lecture 4: two states /s/ → /a/, start in /s/ ($\p
    - Build a second model for "as": the same two phones in the opposite order (start in /a/, then /s/).
    - Score each recording with both models. Which model wins for each recording, and by how much ($\log P$ difference)?
 
-6. **Duration.** The coin (stay with probability 0.5) expects each phone to last about 2 frames. Count how many frames each phone really lasts in your recordings. Set the stay probability to $1 - 1/d$, where $d$ is that average length, and repeat Task 5. How does the margin between the two models change, and why?
+6. **Duration.** In an HMM state with self-loop probability $p = a_{ii}$, the number of frames spent in the state follows a geometric distribution with expected length $d = 1 / (1 - p)$ — so the coin ($p = 0.5$) expects each phone to last about 2 frames. Count how many frames each phone really lasts in your recordings. Solve for $p = 1 - 1/d$, where $d$ is that average length, and repeat Task 5. How does the margin between the two models change, and why?
