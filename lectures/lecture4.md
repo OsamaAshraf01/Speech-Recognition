@@ -26,11 +26,11 @@ title: Today
 
 :: content ::
 
-**Objectives**: by the end of this lecture you should be able to explain why speech recognition is an alignment problem, define an HMM by its three parts $(\pi, A, B)$, explain why scoring by listing alignments is hopeless, and compute $P(X \mid \lambda)$ with the forward algorithm on a small trellis.
+**Objectives**: by the end of this lecture you should be able to explain why speech recognition is an alignment problem, write the Fundamental Equation of ASR (Bayes' rule), define an HMM by its three parts $(\pi, A, B)$, explain why scoring by listing alignments is hopeless, and compute $P(X \mid \lambda)$ with the forward algorithm on a small trellis.
 
 - **The alignment problem**: frames vs. labels
 - **Hidden Markov models**: states, transitions, emissions, the two assumptions
-- **The forward algorithm**: summing over every alignment at once
+- **The forward algorithm**: summing over every alignment at once, and Bayes' rule for whole sentences
 
 ---
 layout: top-title
@@ -255,7 +255,7 @@ title: HMM
 </div>
 
 <AdmonitionType type='note'>
-Real systems use 3 states per phone and a density over the full feature vector for <em>b</em><sub>j</sub>. 
+Real systems use <strong>3 left-to-right states per phone</strong> (begin, middle, end) and a continuous density over 39 MFCCs for <em>b</em><sub>j</sub>. A self-loop probability <em>p</em> = <em>a</em><sub>ii</sub> implies an expected state duration of <em>d</em> = 1 / (1 − <em>p</em>) frames (so <em>p</em> = 1 − 1/<em>d</em>).
 </AdmonitionType>
 
 :: right ::
@@ -523,7 +523,7 @@ print(np.prod([0.01] * 300))   # 0.0: the true value is 1e-600, below the smalle
 $$\log \alpha_t(j) = \log b_j(x_t) + \operatorname{logsumexp}_i\big(\log \alpha_{t-1}(i) + \log a_{ij}\big)$$
 
 <AdmonitionType type='tip'>
-<code>logsumexp</code> subtracts the largest term before exponentiating, so nothing underflows. CTC's loss (week 5) is computed the same way.
+<code>logsumexp</code> subtracts the largest term before exponentiating, so nothing underflows. CTC's loss (Lecture 7) is computed the same way.
 </AdmonitionType>
 
 ---
@@ -561,6 +561,32 @@ alpha[t] = (A @ alpha[t-1]) * B[:, x[t]]                   # D
 <style>
 .slidev-code { font-size: 1.1rem !important; line-height: 1.7 !important; }
 </style>
+
+---
+layout: top-title
+color: light
+align: lt
+title: Bayes rule
+---
+
+:: title ::
+
+# From One Word to a Sentence: Bayes' Rule
+
+:: content ::
+
+We want the most probable word sequence $W$ given the audio $X$. By **Bayes' rule** (dropping $P(X)$, which does not depend on $W$):
+
+$$\hat{W} = \arg\max_W P(W \mid X) = \arg\max_W \underbrace{P(X \mid W)}_{\text{Acoustic model (HMM)}} \cdot \underbrace{P(W)}_{\text{Language model}}$$
+
+<div class="text-sm">
+
+- **Pronunciation lexicon**: maps each word in $W$ to its sequence of phones (e.g. *salaam* → `/s a l aː m/`), and each phone to its 3-state HMM.
+- **Acoustic model** $P(X \mid W)$: how well the audio matches those phone HMMs (what the forward algorithm scores).
+- **Language model** $P(W)$: how likely that word sequence is in the language, trained on text alone — resolving homophones and ambiguous acoustics.
+- In continuous speech, we do **not** score every possible sentence one by one: word HMMs are linked together into one search graph weighted by $P(W)$ and decoded with Viterbi + beam search (Lectures 5–6).
+
+</div>
 
 ---
 layout: top-title

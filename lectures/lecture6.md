@@ -319,7 +319,7 @@ title: Activity - sum or max
 
 :: title ::
 
-# Activity 7: Sum or Max? (2 min)
+# Practice 4: Sum or Max? (2 min)
 
 :: content ::
 
@@ -330,9 +330,9 @@ title: Activity - sum or max
 <ol>
 <li v-click="1">How well does the word <em>salaam</em> fit this audio? <span v-click="2" class="font-bold text-sky-600">Sum: the total over all alignments.</span></li>
 <li v-click="3">Where does each phone start and end? <span v-click="4" class="font-bold text-red-500">Max: forced alignment.</span></li>
-<li v-click="5">Frame labels to train the hybrid network. <span v-click="6" class="font-bold text-red-500">Max: forced alignment again.</span></li>
+<li v-click="5">Frame labels to train a neural frame classifier (coming in Part 3). <span v-click="6" class="font-bold text-red-500">Max: forced alignment again.</span></li>
 <li v-click="7">The fastest decoder, in log space, with no logsumexp. <span v-click="8" class="font-bold text-red-500">Max.</span></li>
-<li v-click="9">Compare two words whose probability is spread over many alignments. <span v-click="10" class="font-bold text-sky-600">Sum: ranking by the best path can pick the wrong word (Activity 4).</span></li>
+<li v-click="9">Compare two words whose probability is spread over many alignments. <span v-click="10" class="font-bold text-sky-600">Sum: ranking by the best path can pick the wrong word (Lecture 5, Activity 4).</span></li>
 <li v-click="11">Bonus: a trellis with only one path of non-zero probability. <span v-click="12" class="font-bold text-green-600">Both: sum = max.</span></li>
 </ol>
 
@@ -358,7 +358,7 @@ title: Activity - human k-means
 
 :: title ::
 
-# Activity 6: Human k-means (6 min)
+# Activity 1: Human k-means (6 min)
 
 :: content ::
 
@@ -423,7 +423,7 @@ title: Practice - which vowel
 
 :: title ::
 
-# Practice 4: Which Vowel, Frame by Frame? (5 min)
+# Practice 5: Which Vowel, Frame by Frame? (5 min)
 
 :: content ::
 
@@ -508,7 +508,7 @@ title: E-step
 
 :: content ::
 
-In Activity 6, card 6 had to join **one** group. The soft version **shares** each point between the bumps, in proportion to their heights at that point:
+In Activity 1 (human k-means), card 6 had to join **one** group. The soft version **shares** each point between the bumps, in proportion to their heights at that point:
 
 <img src="./images/lec5_responsibility.png" class="w-full" style="max-height: 175px; object-fit: contain;" />
 
@@ -529,7 +529,7 @@ title: Practice - shares
 
 :: title ::
 
-# Practice 5: Two Bumps, One Frame (4 min)
+# Practice 6: Two Bumps, One Frame (4 min)
 
 :: content ::
 
@@ -590,7 +590,7 @@ The same two averages as for one bump, but every point now counts with its share
 <v-click>
 
 <AdmonitionType type='tip'>
-If every share is exactly 0 or 1, the centre update is exactly what the human k-means did in Activity 6.
+If every share is exactly 0 or 1, the centre update is exactly what the human k-means did in Activity 1.
 </AdmonitionType>
 
 </v-click>
@@ -604,7 +604,7 @@ title: Practice - one EM step
 
 :: title ::
 
-# Practice 6: One EM Step by Hand (8 min)
+# Practice 7: One EM Step by Hand (8 min)
 
 :: content ::
 
@@ -772,7 +772,31 @@ title: Putting it together
 
 ## Putting It Together
 
-The GMM-HMM and its limits
+Continuous decoding, the GMM-HMM, and its limits
+
+---
+layout: top-title
+color: light
+align: lt
+title: Beam search decoding
+---
+
+:: title ::
+
+# Continuous Decoding: Lexicon, LM, and Beam Search
+
+:: content ::
+
+<div class="text-sm">
+
+Scoring two isolated words (*sa* vs. *as*) takes two small trellises. Recognizing a **whole sentence** from a 50,000-word vocabulary uses the same Viterbi idea on one combined graph:
+
+- **Build the search graph**: link word HMMs from the **pronunciation lexicon** with **language model** transition weights $P(w_k \mid w_{k-1})$ at word boundaries (in production systems, compiled into a weighted finite-state transducer, **WFST**).
+- **The problem**: the full graph has hundreds of thousands of states, so visiting every state at every frame is too slow.
+- **Beam search**: at each frame $t$, keep only active states whose score is within a **beam width** of the best state (or top $K$ hypotheses), and prune the rest.
+- Trade-off: wider beam = closer to exact Viterbi (lower WER); narrower beam = faster decoding.
+
+</div>
 
 ---
 layout: top-title

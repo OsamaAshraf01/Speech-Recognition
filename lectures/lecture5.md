@@ -26,11 +26,11 @@ title: Today
 
 :: content ::
 
-**Objectives**: by the end of this lecture you should be able to find the best alignment with the Viterbi algorithm and explain how it differs from the forward algorithm, use Viterbi for forced alignment, explain how a Gaussian mixture scores a continuous feature vector, fit a mixture with EM, and describe how GMMs and HMMs are trained together.
+**Objectives**: by the end of this lecture you should be able to find the best alignment with the Viterbi algorithm and explain how it differs from the forward algorithm, use Viterbi for forced alignment, explain how a Gaussian scores a continuous feature vector, and explain why a single Gaussian is not enough for speech (motivating Gaussian mixtures).
 
-- **Viterbi**: the best alignment instead of all of them
-- **Gaussian mixture models**: where $b_j(x_t)$ comes from
-- **Putting it together**: training a GMM-HMM, and its limits
+- **Viterbi**: the best alignment instead of all of them, sum vs. max, forced alignment
+- **Gaussian mixture models**: from discrete symbols to continuous densities $b_j(x_t)$
+- **Next lecture (Lecture 6)**: fitting mixtures with EM, training a GMM-HMM, and hands-on practice
 
 ---
 layout: section
@@ -695,6 +695,24 @@ title: Who belongs where
 
 - **Left**: if every point had a label (man or child), we would fit each bump on its own points, exactly as on the previous slide.
 - **Right**: in real data the labels are **hidden**. Nobody tells us which group a frame came from.
+
+---
+layout: top-title
+color: light
+align: lt
+title: Summary
+---
+
+:: title ::
+
+# What to Take Away
+
+:: content ::
+
+- **Viterbi** replaces forward's sum with **max** and saves backpointers $\psi_t(j)$, finding the single best alignment $P^*$ in $O(N^2 T)$ with no `logsumexp` needed.
+- **Sum vs. max** answer different questions: forward scores the total likelihood over all alignments; Viterbi finds the best single path — giving **forced alignment** when the transcript is known.
+- Real speech frames are **continuous 39-D vectors**, not discrete symbols. A single **Gaussian** measures distance in $\sigma$ units, but speakers and contexts create multiple bumps — requiring a **Gaussian mixture model (GMM)**.
+- **Open question for Lecture 6**: how do we fit a GMM when we don't know which bump each frame came from? (k-means, EM, and GMM-HMM training.)
 
 ---
 layout: section
