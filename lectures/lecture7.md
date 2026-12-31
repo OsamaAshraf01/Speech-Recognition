@@ -152,6 +152,7 @@ An **alignment** $\pi$ has one symbol per frame, and one extra symbol is allowed
 
 - Merge repeats then remove ε. The order matters: a ε a → **aa**, so the ε keeps the double letter of *salaam*.
 - ε is not a sound: it has no GMM and no lexicon entry. It covers silence and the gaps between letters, inside a word too.
+- **Notation note**: in CTC papers, $\pi$ denotes a frame-level alignment path (not the HMM initial-state vector from Lectures 4–6).
 - Paint your own alignment in <a href="./ctc.html#collapse" target="_blank"><strong>CTC Lab: Collapse</strong></a> and watch it collapse.
 
 </v-clicks>
@@ -682,13 +683,25 @@ title: Shallow fusion
 
 :: title ::
 
-# Adding a Language Model
+# Prefix Beam Search and Adding a Language Model
 
 :: content ::
 
-Given the audio, CTC picks each frame's symbol independently of the other frames' symbols, so it has no built-in model of **spelling** or of **which words follow which**. Add a language model (LM), trained on **text only**, at decoding time:
+<div class="text-sm">
+
+- **Prefix beam search**: step frame by frame keeping the top $K$ candidate **transcripts** (prefixes) rather than raw paths, summing the probabilities of all paths that collapse to the same prefix (fixing Activity 4's best-path trap).
+- Because CTC picks each frame's symbol independently given $X$, it has no built-in model of **spelling** or **word order**. **Shallow fusion** scores each beam candidate with an external, text-only language model (LM):
+
+</div>
 
 $$\text{score}(y) = \log P_\text{CTC}(y \mid X) \;+\; \lambda \log P_\text{LM}(y) \;+\; \beta\, |y|$$
+
+<div class="text-sm">
+
+- $\lambda > 0$: **LM weight** — balances acoustic confidence against linguistic plausibility.
+- $\beta\, |y|$: **length (insertion) bonus** — since every added word/character multiplies $P_\text{LM}$ by a number $< 1$, $\beta > 0$ stops the LM from unfairly favouring shorter transcripts.
+
+</div>
 
 ---
 layout: top-title
@@ -717,7 +730,7 @@ title: Limits
 
 <div class="text-sm">
 
-**Next lecture**: the **RNN-T** keeps the blank and the sum over alignments, and adds a **prediction network** that sees the previous letters, so the independence assumption goes away.
+**Next two lectures**: first we open the encoder box (**Conformer**, Lecture 8); then we add a **prediction network** (**Transducer / RNN-T**, Lecture 9) so the independence assumption goes away.
 
 </div>
 

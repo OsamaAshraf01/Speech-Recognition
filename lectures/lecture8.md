@@ -26,15 +26,14 @@ title: Today
 
 :: content ::
 
-**Objectives**: by the end of this lecture you should be able to say how far a model may subsample before the CTC loss breaks, and compare a CNN, a BiLSTM and self-attention by what each one sees and what it costs. You should also be able to explain why a Conformer block holds both a convolution module and an attention module, and say what the prediction network of an RNN-T adds.
+**Objectives**: by the end of this lecture you should be able to say how far a model may subsample before the CTC loss breaks, compare a CNN, a BiLSTM and self-attention by what each one sees and what it costs, and explain why a Conformer block holds both a convolution module and an attention module.
 
 - **Part 1, The Job**: two time scales, the frame rate, subsampling, and $T \ge U + R$
 - **Part 2, Three Ways to See Context**: CNN, BiLSTM, self-attention, and what each one costs
 - **Part 3, The Conformer**: the block, the convolution module, relative positions, the ablation
-- **Part 4, Causality and the Transducer**: masks, chunks, delay, the RNN-T
 
 <AdmonitionType type='important'>
-The CTC loss does not care which network makes the columns. Your word error rate does. Every checkpoint you fine-tune for the project milestone is a choice about this network.
+The CTC loss does not care which network makes the columns. Your word error rate does. Choosing or fine-tuning an ASR checkpoint starts with understanding this encoder.
 </AdmonitionType>
 
 ---
@@ -179,7 +178,7 @@ $$T \ge U + R$$
 - Subsampling cuts $T$. The transcript does not change. Cut too far and **no alignment fits**, so $P(y \mid X) = 0$ and the loss is infinite.
 - PyTorch reports this as an `inf` or a `nan` on the first batch. Your code is not broken.
 - Two fixes: **less subsampling**, or **shorter transcripts**.
-- A **subword token** is a piece of a word rather than a single letter, so *salaam* might be written `sa` + `laam`, i.e. 2 tokens where characters gave 6. Smaller $U$, same audio.
+- A **subword token** (learned from text via **BPE** or **SentencePiece**) merges frequent character groups into single units, so *salaam* might be written `sa` + `laam`, i.e. 2 tokens where characters gave 6. Smaller $U$, same audio.
 - The Fast Conformer authors hit this. At 8x with character labels, most LibriSpeech utterances failed the condition, so they switched to subword tokens.
 
 </v-clicks>
@@ -380,8 +379,8 @@ title: Convolution module
 
 <v-clicks>
 
-- **Depthwise** means one filter per channel, so a kernel of 32 is cheap. At 40 ms a frame it covers about 1.3 s of audio, and stacked blocks reach further.
-- The **GLU** gates the module. Half the channels decide how much of the other half gets through.
+- **Depthwise** convolution applies one 1-D filter per feature channel separately (followed by a $1\times 1$ pointwise mix across channels), so a wide kernel of 32 is cheap. At 40 ms a frame it covers about 1.3 s of audio, and stacked blocks reach further.
+- **GLU** (Gated Linear Unit) splits the channels in half: one half passes through a sigmoid gate ($0\text{–}1$) to control how much of the other half gets through. **Swish** ($x \cdot \sigma(x)$) is a smooth alternative to ReLU.
 
 </v-clicks>
 
@@ -556,7 +555,7 @@ title: Summary
 </div>
 
 <AdmonitionType type='important'>
-Reading: Gulati et al. (2020), <em>Conformer</em>, Section 2 and Table 3, and Graves (2012). Be ready to argue whether the paper's text or its own table is right about the convolution module.
+Reading: Gulati et al. (2020), <em>Conformer</em>, Section 2 and Table 3. Be ready to argue whether the paper's text or its own table is right about the convolution module. Next lecture: streaming masks, the Transducer (RNN-T), and weak/self supervision.
 </AdmonitionType>
 
 ---

@@ -27,12 +27,12 @@ slide_info: true
 
 :: content ::
 
-**Objectives**: by the end of this lecture you should be able to say what the prediction network of a transducer adds to CTC, and explain why labelled speech runs out. You should also be able to describe how Whisper's data was filtered, read a Whisper token sequence and name two failures that follow from its 30-second window.
+**Objectives**: by the end of this lecture you should be able to say what the prediction network of a transducer adds to CTC, compare exact, self-supervised (wav2vec 2.0 / HuBERT), and weak supervision (Whisper), describe how Whisper's data was filtered, read a Whisper token sequence, and name two failures that follow from its 30-second window.
 
 <div class="text-sm">
 
 - **Part 1, Causality and the Transducer**: masks, chunks, the prediction network
-- **Part 2, Why Labels Are the Bottleneck**: three kinds of supervision, and how many hours there are
+- **Part 2, Why Labels Are the Bottleneck**: three kinds of supervision, self-supervised speech (wav2vec 2.0 / HuBERT), and how many hours there are
 - **Part 3, Whisper's Data**: the filters, and what they throw away
 - **Part 4, The Model**: a plain encoder-decoder, and the task as a token
 - **Part 5, What Breaks, and What It Buys**: hallucination, long audio, and the argument about scale
@@ -273,6 +273,34 @@ Everything in this course so far has assumed the top row, i.e. audio with a tran
 layout: top-title
 color: light
 align: lt
+title: Self-supervised speech
+slide_info: true
+---
+
+:: title ::
+
+# Bottom Row: Self-Supervised Speech (wav2vec 2.0 & HuBERT)
+
+:: content ::
+
+<div class="text-sm">
+
+Before Whisper's middle row, the dominant way to beat the label bottleneck was the **bottom row**: learn speech representations from **unlabeled audio alone**, then fine-tune with very little labeled data.
+
+- **Pre-training (no transcripts)**: feed raw audio into a CNN + Transformer encoder, **mask** spans of frames in the middle, and train the encoder to predict what was hidden from the surrounding context — just like BERT for text, except speech is continuous so targets must be discretized (codebook vectors in **wav2vec 2.0**, k-means clusters in **HuBERT**).
+- **Fine-tuning (small labels)**: attach a single linear **CTC** head on top and fine-tune on 10 hours — or even 10 minutes — of exact transcripts.
+- **When to use which**:
+  - **SSL + CTC** (wav2vec 2.0, HuBERT, XLS-R) shines when you have lots of unlabeled audio in a target dialect or domain and a small clean labeled set to fine-tune on.
+  - **Weak supervision** (Whisper, next) trains end-to-end on noisy web transcripts so it works **zero-shot** without fine-tuning — at the cost of needing web-scale paired audio and text.
+
+</div>
+
+<div class="text-xs" style="opacity: 0.55">Baevski et al. (2020), <em>wav2vec 2.0</em>; Hsu et al. (2021), <em>HuBERT</em></div>
+
+---
+layout: top-title
+color: light
+align: lt
 title: How many hours
 slide_info: true
 ---
@@ -287,7 +315,7 @@ slide_info: true
 
 <div class="text-sm">
 
-Whisper trained on **680,000 hours** scraped from the web. Of that, **117,000 hours** cover **96** languages other than English. Spread evenly that is about **1,200 hours** a language, which is roughly the size of LibriSpeech. Nothing is spread evenly though, and the paper's appendix puts **Arabic at about 739 hours**. That is where your projects live.
+Whisper trained on **680,000 hours** scraped from the web. Of that, **117,000 hours** cover **96** languages other than English. Spread evenly that is about **1,200 hours** a language, which is roughly the size of LibriSpeech. Nothing is spread evenly though, and the paper's appendix puts **Arabic at about 739 hours** — which is why low-resource and dialectal Arabic remains challenging.
 
 </div>
 
@@ -564,7 +592,9 @@ slide_info: true
 
 - **The transducer** adds a prediction network that reads the letters so far so CTC's independence assumption goes. The grid and the sum over alignments stay, and ε changes job to stepping forward in time.
 - **Causality costs accuracy.** Chunk size is where you spend it. Report latency next to WER.
-- **Labels are the bottleneck.** Whisper's answer is 680,000 hours of weak web transcripts, which are filtered hard. The filtering is the contribution; the architecture is a plain encoder-decoder.
+- **Labels are the bottleneck.** Two ways past it: 
+  - **self-supervised pre-training** on unlabeled audio + small CTC fine-tuning (wav2vec 2.0, HuBERT)
+  - or **weak supervision** on 680,000 hours of heavily filtered web transcripts (Whisper). For Whisper, the filtering is the contribution; the architecture is a plain encoder-decoder.
 - **The task is a token.** One decoder transcribes, translates, identifies the language and emits timestamps.
 - **The 30-second window** causes hallucination on silence and trouble on long audio, and the harm is not spread evenly across speakers.
 
@@ -583,4 +613,4 @@ slide_info: true
 
 # Learn More
 
-[Radford et al. (2023): Whisper](https://arxiv.org/abs/2212.04356) · [Graves (2012): Sequence Transduction with RNNs](https://arxiv.org/abs/1211.3711) · [Koenecke et al. (2024): Careless Whisper](https://arxiv.org/abs/2402.08021) · [Noroozi et al. (2023): Stateful Conformer](https://arxiv.org/abs/2312.17279) · [OpenAI Whisper code](https://github.com/openai/whisper) · [HuggingFace Audio Course: Whisper](https://huggingface.co/learn/audio-course/chapter5/introduction)
+[Radford et al. (2023): Whisper](https://arxiv.org/abs/2212.04356) · [Baevski et al. (2020): wav2vec 2.0](https://arxiv.org/abs/2006.11477) · [Hsu et al. (2021): HuBERT](https://arxiv.org/abs/2106.07447) · [Graves (2012): Sequence Transduction with RNNs](https://arxiv.org/abs/1211.3711) · [Koenecke et al. (2024): Careless Whisper](https://arxiv.org/abs/2402.08021) · [Noroozi et al. (2023): Stateful Conformer](https://arxiv.org/abs/2312.17279) · [OpenAI Whisper code](https://github.com/openai/whisper) · [HuggingFace Audio Course: Whisper](https://huggingface.co/learn/audio-course/chapter5/introduction)
