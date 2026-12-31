@@ -26,9 +26,9 @@ title: Today
 
 :: content ::
 
-**Objectives**: by the end of this lecture you should be able to name the parts of a syllable, read amplitude/frequency/period off a waveform, explain what sampling and quantization actually do to a signal, distinguish pitch/loudness/intensity/F0, and read formants off a spectrogram.
+**Objectives**: by the end of this lecture you should be able to name the parts of a syllable, distinguish spelling from phones and phonemes, read amplitude/frequency/period off a waveform, explain what sampling and quantization actually do to a signal, distinguish pitch/loudness/intensity/F0, and read formants off a spectrogram.
 
-- **Linguistic units**: syllable, vowel, consonant
+- **Linguistic units**: syllable, vowel, consonant, phones vs. phonemes (IPA)
 - **Acoustics**: waveform, amplitude, frequency, Hertz, period
 - **Digitization**: sampling, Nyquist and aliasing, quantization, framing
 - **Describing the signal**: pitch, loudness, intensity, F0
@@ -113,6 +113,25 @@ Every language uses this vowel/consonant split, but how do I tell them apart on 
 
 - Some constriction of the airflow (lips, tongue, teeth).
 - Voiced (/b/, /n/) or voiceless (/p/, /s/); plosive, fricative, or nasal.
+
+
+---
+layout: top-title
+color: light
+align: lt
+title: Phones and phonemes
+---
+
+:: title ::
+
+# Spelling Is Not Sound: Phones and Phonemes
+
+:: content ::
+
+- Letters do not map 1-to-1 to sounds: English **c** is /k/ in *cat* and /s/ in *city*; undiacritized Arabic <span dir="rtl" lang="ar" class="font-bold">كتب</span> can be pronounced /kataba/ (*he wrote*) or /kutub/ (*books*).
+- A **phoneme** (written in slashes, `/s/`) is a distinct sound category in a language — swapping it can change the word (*cat* vs. *sat*).
+- A **phone** (written in brackets, `[s]`) is the actual spoken realization in a recording; the **International Phonetic Alphabet (IPA)** gives every phone one unambiguous symbol (e.g., `/s a l aː m/` for <span dir="rtl" lang="ar" class="font-bold">سَلام</span>, where `ː` marks a long vowel).
+- Classical ASR uses a **pronunciation lexicon** (dictionary) to translate words into phone sequences before matching them to audio.
 
 
 
@@ -394,10 +413,10 @@ Say "ee" then "ah" while gently touching your throat — the buzz (source) barel
 </AdmonitionType>
 
 ---
-layout: top-title # -two-cols
+layout: top-title-two-cols
 color: light
-columns: is-7
-# align: l-lt-cm
+columns: is-6
+align: l-lt-cm
 title: F1 and F2
 ---
 
@@ -405,17 +424,17 @@ title: F1 and F2
 
 # What F1 and F2 Actually Are
 
-:: content ::
+:: left ::
 
 - **F1** is the vocal tract's *lowest* resonance, **F2** the *next* one up; they carry most of what distinguishes vowels.
-<!-- - On a spectrogram: dark horizontal bands. They're resonances of the filter, not harmonics, so they don't depend on F0, and needn't lie above it (a child's F0 can reach the F1 of /i/). -->
+- On a spectrogram, formants appear as dark horizontal bands. They are resonances of the **filter**, not harmonics, so they do not depend on F0.
 - **F1 ↔ tongue height**: high ("ee") → low F1; low ("ah") → high F1.
 - **F2 ↔ frontness**: front ("ee") → high F2; back ("oo") → low F2. **Lip rounding** also lowers F2.
-<!-- - **Not a direct readout**: a shorter vocal tract raises *every* formant (women, children), and different articulations can give the same formants. Hence speaker normalization in ASR (e.g., VTLN). -->
+- A shorter vocal tract (women, children) shifts *every* formant upward — the same vowel occupies slightly different frequencies across speakers.
 
-<!-- :: right ::
+:: right ::
 
-<img src="./images/lec2_formant_vowel_space.png" class="w-full" /> -->
+<img src="./images/lec2_formant_vowel_space.png" class="w-full" />
 
 
 ---
@@ -445,7 +464,7 @@ title: Spectrogram
 <img src="./images/lec2_spectrogram_banana.png" class="w-full mt-1" style="max-height: 235px; object-fit: contain;" />
 
 - A **spectrogram** is a picture of sound: time on the x-axis, frequency on the y-axis, darkness showing energy (Praat's grayscale; in color maps such as magma, *brighter* = more energy).
-- **Vowels**: vertical lines (one for each vocal cord vibration) with thick dark horizontal stripes (**formant**) showing the main pitch levels (F1 low, F2 above). **Nasal** still voiced but weaker, energy mostly in a low band near 250 Hz, with no burst or silence. **Bursts**: a thin vertical smudge (the /b/ here is short and weak). **Silence**: blank space.
+- **Vowels**: vertical striations (one per vocal-fold vibration) with thick dark horizontal stripes (**formants**) showing the vocal-tract resonances (F1 low, F2 above — independent of pitch). **Nasal** still voiced but weaker, energy mostly in a low band near 250 Hz, with no burst or silence. **Bursts**: a thin vertical smudge (the /b/ here is short and weak). **Silence**: blank space.
 
 ---
 layout: section
@@ -485,4 +504,4 @@ class: text-center
 
 # Learn More
 
-[J&M Ch. 15](https://web.stanford.edu/~jurafsky/slp3/15.pdf) · [WASP](https://www.speechandhearing.net/laboratory/webtools.php) · [Chrome Music Lab: Spectrogram](https://musiclab.chromeexperiments.com/Spectrogram/)
+[J&M Ch. 15: Phonetics](https://web.stanford.edu/~jurafsky/slp3/15.pdf) · [WASP](https://www.speechandhearing.net/laboratory/webtools.php) · [Chrome Music Lab: Spectrogram](https://musiclab.chromeexperiments.com/Spectrogram/)

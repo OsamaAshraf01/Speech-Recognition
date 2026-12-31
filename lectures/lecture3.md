@@ -32,7 +32,7 @@ title: Today
 - **Frames and windows**: framing, leakage, Hamming and Hann
 - **STFT and spectrogram**: the time-frequency trade-off
 - **Mel and log**: mel scale, filterbank, dB vs. mel, log-mel
-- **MFCC**: reading homework 
+- **MFCC**: cepstral envelope, deltas, MFCC vs. log-mel
 - **The whole pipeline**: waveform to features
 
 ---
@@ -105,7 +105,7 @@ title: The DFT
 $$X[k] = \sum_{n=0}^{N-1} \underbrace{x[n]}_{\text{frame of } N \text{ samples}} \cdot \underbrace{e^{-j 2\pi k n / N}}_{\text{probe wave: } k \text{ cycles per frame}}$$
 
 - **Read it as**: multiply frame and probe sample by sample, then add up: a **large** sum if the frame contains that frequency; otherwise they cancel.
-- $|X[k]|$ = **how much** of that frequency is present.
+- By Euler's formula, $e^{-j\theta} = \cos\theta - j\sin\theta$: probing with **both** a cosine and a sine detects a wave regardless of its starting phase, and the magnitude $|X[k]| = \sqrt{\text{Re}^2 + \text{Im}^2}$ measures **how much** of that frequency is present.
 
 <img src="./images/lec3_dft_probe.png" class="w-full mt-1" style="max-height: 180px; object-fit: contain;" />
 
@@ -126,10 +126,8 @@ title: FFT
 - The (radix-2) FFT needs $N$ to be a power of 2. 
   - If $L = 400$ samples per frame then $N = 2^9 = 512$ (Whisper uses $N = 400$).
   - We **zero-pad** with 112 zeros. 
-<!-- 
-- **Bins**: bin $k$ sits at $k\,f_s/N$, so bins are $f_s/N = 31.25$ Hz apart. The upper half mirrors the lower, so we keep **257 bins** ($k = 0,\dots,N/2$): 0 to 8 kHz. 
-- Zero-padding adds closer bins but **no new information**: resolution is set by the 400 real samples.
--->
+- **Bins**: bin $k$ sits at $k \cdot \frac{f_s}{N}$, so bins are $\frac{f_s}{N} = \frac{16000}{512} = 31.25$ Hz apart. For a real signal, the upper half mirrors the lower, so we keep **257 unique bins** ($k = 0,\dots, \frac{N}{2}$): 0 to 8 kHz.
+- Zero-padding places bins closer together in Hz, but adds **no new information**: true frequency resolution is still set by the 400 real samples.
 
 ---
 layout: section
@@ -430,7 +428,7 @@ title: Log-mel
 
 - The output is a **log-mel spectrogram**: one vector of 80 (or 128) channels per 10 ms frame.
 - Before the network, features are usually **normalized**: zero mean and unit variance (per utterance or over the training set), or a fixed rescaling to about $[-1, 1]$ (Whisper).
-- The encoders in Weeks 5–9 (CTC models, Conformer, wav2vec 2.0 and later) start from this representation or learn something similar directly from the waveform.
+- The encoders in Lectures 7–9 (CTC models, Conformer, Transducer, Whisper) start from this representation or learn something similar directly from the waveform.
 
 ---
 layout: section
@@ -441,7 +439,7 @@ title: MFCC
 
 ## MFCC
 
-Intuition only (details: reading homework)
+Envelope, deltas, and MFCC vs. log-mel
 
 ---
 layout: top-title
@@ -463,7 +461,7 @@ title: MFCC idea
 <img src="./images/lec3_mfcc_intuition.png" class="w-full mt-1" style="max-height: 158px; object-fit: contain;" />
 
 <AdmonitionType type='note'>
-Details (cepstrum, DCT, deltas): reading homework, J&M Ch. 15.6.
+Next slide: the 39-D vector and deltas. Full DCT derivation: J&M Ch. 15.6.
 </AdmonitionType>
 
 ---
@@ -471,7 +469,6 @@ layout: top-title
 color: light
 align: lt
 title: MFCC vector
-hide: true
 ---
 
 :: title ::
@@ -480,7 +477,7 @@ hide: true
 
 :: content ::
 
-- **13 static** features: $c_0$ (the energy term, ∝ average log energy) and $c_1, \dots, c_{12}$ (the envelope shape).
+- **13 static** features (via DCT of log-mel): $c_0$ (the energy term, ∝ average log energy) and $c_1, \dots, c_{12}$ (the envelope shape).
 - **Deltas** capture change: $\Delta c_t = \frac{1}{10}\sum_{\tau=1}^{2} \tau\,(c_{t+\tau} - c_{t-\tau})$, and ΔΔ = Δ of Δ. 13 + 13 + 13 = **39 per frame**.
 
 <div class="text-sm">
@@ -489,7 +486,7 @@ hide: true
 |---|---|---|
 | Dimension | 80–128 | 13 (39 with Δ, ΔΔ) |
 | Detail | all channels: the network learns what to keep | smooth envelope only |
-| Correlation | high between neighbouring channels | low: suits diagonal-covariance GMMs (Week 4) |
+| Correlation | high between neighbouring channels | low: suits diagonal-covariance GMMs (Lectures 5–6) |
 | Typical use | neural encoders (Conformer, Whisper) | GMM-HMM, small or low-resource systems |
 
 </div>

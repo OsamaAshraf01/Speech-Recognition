@@ -237,13 +237,15 @@ Align the hypothesis to the reference with edit distance, count the three kinds 
 
 $$\text{WER} = \frac{S + D + I}{N}$$
 
-| | |
-|---|---|
-| Reference | the committee **approved** the **new** budget **today** |
-| Hypothesis | the committee **improved** the budget **to date** |
-| | 2 substitution, 1 deletion, 1 insertion |
+| | 1 | 2 | 3 | 4 | 5 | 6 | 7 | |
+|---|---|---|---|---|---|---|---|---|
+| **Ref** | the | committee | **approved** | the | **new** | budget | **today** | — |
+| **Hyp** | the | committee | **improved** | the | — | budget | **to** | **date** |
+| **Op** | ✓ | ✓ | **S** | ✓ | **D** | ✓ | **S** | **I** |
 
-$$\text{WER} = 4/7 = 57\%$$
+2 substitutions ($S=2$), 1 deletion ($D=1$), 1 insertion ($I=1$), reference length $N=7$:
+
+$$\text{WER} = \frac{2 + 1 + 1}{7} = 57\%$$
 
 
 <AdmonitionType type='important'>
