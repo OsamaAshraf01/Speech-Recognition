@@ -3,138 +3,23 @@ theme: neversink
 layout: cover
 colorSchema: light
 routerMode: hash
-# transition: slide-left
-title: Speech (DSAI 456)
-author: Mohamed Ghalwash
-year: Fall 2026-2027
-venue: Zewail City
+title: Speech Recognition
 class: 'text-center'
 mdc: true
-lecture: Midterm Review
-slide:
-  disableSlideNumbers: true
-  slide_info: false
+lecture: Worked Examples — Alignment, HMMs, and Viterbi
 ---
 
-# Speech Recognition <br> (DSAI 456)
-## Midterm Review
-
-**Prof. Mohamed Ghalwash**
-<Email v="mghalwash@zewailcity.edu.eg" />
-_Zewail City University_
-
-:: note ::
-
-Midterm review, Monday 7 December 2026.
-
----
-layout: top-title
-color: sky-light
-align: lt
-title: Today
----
-
-:: title ::
-
-# What This Review Is For
-
-:: content ::
-
-Each slide holds the question, the answer that earns full marks, the marks split, and where in the lectures the answer lives.
-
-<div class="grid grid-cols-3 gap-4 mt-4">
-
-<div class="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
-
-**QA** · 3 points
-
-The alignment problem: writing alignments, counting them, and what the count implies.
-
-</div>
-
-<div class="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
-
-**QH** · 4 points
-
-HMMs: scoring one path, the earliest frame, and why a path is impossible.
-
-</div>
-
-<div class="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
-
-**QV** · 5 points
-
-Viterbi: the full trellis, the greedy trap, and forced alignment.
-
-</div>
-
-</div>
-
-<div class="mt-4">
-
-<!-- Every worked example uses **Group A**'s numbers. Each question ends with a table of all four groups, so you can check your own paper. -->
-
-</div>
-
-<AdmonitionType type='important'>
-The exam said: in all questions except Q1, <strong>show all the steps</strong>. A correct final number with no steps did not earn full marks. A wrong number with correct steps earned most of them, if not all.
-</AdmonitionType>
-
----
-layout: top-title
-color: light
-align: lt
-title: How marks were given
----
-
-:: title ::
-
-# How the Marks Were Given
-
-:: content ::
-
-<div class="grid grid-cols-2 gap-5 mt-2">
-
-<div class="rounded-xl border border-emerald-200 bg-emerald-50 px-5 py-4">
-
-**Earns marks**
-
-- the formula written before the numbers
-- every factor shown, one line per step
-- a reason that names $\pi$, $A$ or $B$
-- the counting argument, then the number
-
-</div>
-
-<div class="rounded-xl border border-rose-200 bg-rose-50 px-5 py-4">
-
-**Earns nothing**
-
-- numbers with no formula
-- a single final value
-- the question restated in other words
-- the number alone
-
-</div>
-
-</div>
-
-<div class="mt-5 rounded-xl border border-sky-200 bg-sky-50 px-5 py-4">
-
-**Name the object you are using**: write $a_{12} = 0.4$, not "the transition".
-
-</div>
+# Speech Recognition
+## Worked Examples: Alignment, HMMs, and Viterbi
 
 ---
 layout: section
 title: Q3
 ---
 
-# Question A
+# Problem A
 
 ## The Alignment Problem
-
-3 points · parts (a), (b), &#40;c&#41;
 
 ---
 layout: top-title
@@ -205,7 +90,7 @@ title: Q3 (a)
 
 <div class="rounded-xl border border-sky-300 bg-sky-50 px-4 py-3">
 
-**(a)** Write three valid alignments. &nbsp;·&nbsp; **1 point**
+**(a)** Write three valid alignments.
 
 </div>
 
@@ -223,7 +108,7 @@ k k k k æ t
 
 <div v-click="1" class="mt-3 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm">
 
-**What lost marks**
+**Common mistakes**
 
 - k k k k k æ — /t/ gets no frame
 - k æ k æ t t — the labels go back
@@ -265,7 +150,7 @@ title: Q3 (b)
 
 <div class="rounded-xl border border-sky-300 bg-sky-50 px-4 py-3">
 
-**(b)** How many valid alignments are there in total? Explain how you counted. &nbsp;·&nbsp; **1 point**
+**(b)** How many valid alignments are there in total? Explain how you counted.
 
 </div>
 
@@ -274,8 +159,6 @@ title: Q3 (b)
 **Answer** — an alignment is fixed by the frames where the label **switches** to the next phone. Three phones means $2$ switches, and a switch lives in one of the $T - 1 = 5$ gaps between frames, so
 
 $$\binom{5}{2} = 10 \text{ alignments.}$$
-
-**Marks split** — 0.5 for the argument, 0.5 for the number. A bare "10" earned half; a correct full listing earned the first half too, since the list *is* an argument.
 
 </div>
 
@@ -335,7 +218,7 @@ title: Q3 &#40;c&#41;
 
 <div class="rounded-xl border border-sky-300 bg-sky-50 px-4 py-3">
 
-**&#40;c&#41;** Now $T = 100$ frames and a left-to-right model with $30$ states. How many alignments are there? What does this mean for computing $P(X \mid \lambda)$? &nbsp;·&nbsp; **1 point**
+**&#40;c&#41;** Now $T = 100$ frames and a left-to-right model with $30$ states. How many alignments are there? What does this mean for computing $P(X \mid \lambda)$?
 
 </div>
 
@@ -344,8 +227,6 @@ title: Q3 &#40;c&#41;
 **The count** — $29$ switches among $99$ gaps: $\ \binom{99}{29} \approx 9 \times 10^{24}$.
 
 **The conclusion** — adding $P(X, Q \mid \lambda)$ over those is impossible. The **forward algorithm** gets the same sum on a trellis in $O(N^2 T)$ steps, because alignments share their beginnings.
-
-**Marks split** — 0.5 for the count, where an order of magnitude was enough, 0.5 for the conclusion.
 
 </div>
 
@@ -370,11 +251,9 @@ layout: section
 title: Q4
 ---
 
-# Question H
+# Problem H
 
 ## HMMs
-
-4 points · parts (a), (b), &#40;c&#41;
 
 ---
 layout: top-title
@@ -431,7 +310,7 @@ title: Q4 (a)
 
 <div class="rounded-xl border border-sky-300 bg-sky-50 px-4 py-3">
 
-**(a)** Compute $P(X, Q \mid \lambda)$ for $Q = S_1\, S_1\, S_2$. Show each factor. &nbsp;·&nbsp; **2 points**
+**(a)** Compute $P(X, Q \mid \lambda)$ for $Q = S_1\, S_1\, S_2$. Show each factor.
 
 </div>
 
@@ -442,12 +321,6 @@ title: Q4 (a)
 $$P(X, Q \mid \lambda) = \pi_1\, b_1(\text{L}) * a_{11}\, b_1(\text{L}) * a_{12}\, b_2(\text{H})$$
 
 $$= 1 * 0.9 * 0.6 * 0.9 * 0.4 * 0.7 = \mathbf{0.13608}$$
-
-</div>
-
-<div v-click="1" class="mt-2 rounded-xl border border-slate-300 bg-slate-50 px-4 py-2 text-sm">
-
-**Marks split** — 1 point for the six-factor product, 1 for the value. The symbolic line alone earned half, even when the arithmetic after it was wrong.
 
 </div>
 
@@ -476,7 +349,7 @@ title: Q4 (a) - errors
 
 :: title ::
 
-# QH: HMMs &nbsp;<span class="text-base font-normal opacity-50">part (a), the four ways marks were lost</span>
+# QH: HMMs &nbsp;<span class="text-base font-normal opacity-50">part (a), common mistakes</span>
 
 :: content ::
 
@@ -517,7 +390,7 @@ title: Q4 (b)
 
 <div class="rounded-xl border border-sky-300 bg-sky-50 px-5 py-3">
 
-**(b)** What is the earliest frame $t$ at which the model can be in $S_3$? Explain. &nbsp;·&nbsp; **1 point**
+**(b)** What is the earliest frame $t$ at which the model can be in $S_3$? Explain.
 
 </div>
 
@@ -533,17 +406,15 @@ title: Q4 (b)
 
 So: $S_1$ at $t = 1$, at best $S_2$ at $t = 2$, at best $S_3$ at $t = 3$.
 
-**Marks split** — 0.5 for $t = 3$, 0.5 for the explanation.
-
 </div>
 
 <div class="rounded-xl border border-rose-200 bg-rose-50 px-5 py-3 text-sm">
 
-**What lost the half mark**
+**Common incomplete explanation**
 
-Almost all of it was one sentence: *"because there are three states"*.
+*"Because there are three states"*.
 
-Right number, wrong reason, and it names neither $\pi$ nor $A$. The state count only forces $t = 3$ once you have said the model cannot skip and cannot start in the middle.
+Right number, incomplete reason — it names neither $\pi$ nor $A$. The state count only forces $t = 3$ once you specify that the model cannot skip and cannot start in the middle.
 
 </div>
 
@@ -570,7 +441,7 @@ title: Q4 &#40;c&#41;
 
 <div class="rounded-xl border border-sky-300 bg-sky-50 px-5 py-3">
 
-**&#40;c&#41;** Is the state sequence $Q = S_1\, S_2\, S_1$ possible? Explain using $A$. &nbsp;·&nbsp; **1 point**
+**&#40;c&#41;** Is the state sequence $Q = S_1\, S_2\, S_1$ possible? Explain using $A$.
 
 </div>
 
@@ -582,17 +453,17 @@ title: Q4 &#40;c&#41;
 
 <div v-click="1" class="mt-2 text-sm">
 
-Each group's path breaks elsewhere, but the method never changes: **find the factor that is zero, and name it**. "Not allowed in a left-to-right model" earned the first half only.
+The method never changes: **find the factor that is zero, and name it**.
 
 </div>
 
 <div v-click="1" class="mt-2 text-xs">
 
-| Group | Path | Zero factor | What it means |
+| Case | Path | Zero factor | What it means |
 |---|---|---|---|
-| **A** | $S_1\, S_2\, S_1$ | $a_{21} = 0$ | never goes **backwards** |
-| **B** | $S_1\, S_1\, S_3$ | $a_{13} = 0$ | never **skips** a state |
-| **C** | $S_2\, S_2\, S_3$ | $\pi_2 = 0$ | must **start** in its first state |
+| **Backward** | $S_1\, S_2\, S_1$ | $a_{21} = 0$ | never goes **backwards** |
+| **Skip** | $S_1\, S_1\, S_3$ | $a_{13} = 0$ | never **skips** a state |
+| **Wrong start** | $S_2\, S_2\, S_3$ | $\pi_2 = 0$ | must **start** in its first state |
 
 </div>
 
@@ -611,13 +482,13 @@ title: Q4 &#40;c&#41; - group D
 
 :: title ::
 
-# QH: HMMs &nbsp;<span class="text-base font-normal opacity-50">part &#40;c&#41;, group D only</span>
+# QH: HMMs &nbsp;<span class="text-base font-normal opacity-50">row-sum property of $A$</span>
 
 :: content ::
 
 <div class="rounded-xl border border-sky-300 bg-sky-50 px-5 py-3">
 
-**&#40;c&#41;** Every row of $A$ sums to $1$. Explain why, using what $a_{ij}$ means. &nbsp;·&nbsp; **1 point**
+Every row of $A$ sums to $1$. Explain why, using what $a_{ij}$ means.
 
 </div>
 
@@ -629,19 +500,9 @@ From state $i$ the model must be in **some** state at the next frame, and stayin
 
 </div>
 
-<div v-click="1" class="mt-3 grid grid-cols-2 gap-4">
+<div v-click="1" class="mt-3 rounded-xl border border-rose-200 bg-rose-50 px-5 py-2 text-sm">
 
-<div class="rounded-xl border border-slate-300 bg-slate-50 px-5 py-2 text-sm">
-
-**Marks split** — 0.5 for $a_{ij}$ as a conditional probability, 0.5 for "it must go somewhere".
-
-</div>
-
-<div class="rounded-xl border border-rose-200 bg-rose-50 px-5 py-2 text-sm">
-
-**Not an answer** — "because it is a probability distribution". That restates the claim instead of explaining it.
-
-</div>
+**Common circular answer** — "because it is a probability distribution". That restates the claim instead of explaining it.
 
 </div>
 
@@ -656,11 +517,9 @@ layout: section
 title: Q5
 ---
 
-# Question V
+# Problem V
 
 ## Viterbi Decoding
-
-5 points · parts (a), (b), &#40;c&#41;
 
 ---
 layout: top-title
@@ -732,7 +591,7 @@ title: Q5 (a)
 
 <div class="rounded-xl border border-sky-300 bg-sky-50 px-5 py-3">
 
-**(a)** What is the best state sequence and its probability? Show your work. &nbsp;·&nbsp; **3 points**
+**(a)** What is the best state sequence and its probability? Show your work.
 
 </div>
 
@@ -775,7 +634,7 @@ title: Q5 (a) - backtrace
 
 :: title ::
 
-# QV: Viterbi Decoding &nbsp;<span class="text-base font-normal opacity-50">part (a), where the third point was</span>
+# QV: Viterbi Decoding &nbsp;<span class="text-base font-normal opacity-50">part (a), backtrace</span>
 
 :: content ::
 
@@ -791,7 +650,7 @@ title: Q5 (a) - backtrace
 
 <div class="rounded-xl border border-rose-200 bg-rose-50 px-5 py-3 text-sm">
 
-**Stopping at $\delta_3$** earned 2 of 3. The question asked for the **sequence** and its probability, and a number alone is only the second of those.
+**Common omission** — stopping at $\delta_3$ only gives the probability, not the **sequence**. You must follow the backpointers $\psi$ to recover the path.
 
 </div>
 
@@ -812,7 +671,7 @@ title: Q5 (a) - errors
 
 :: title ::
 
-# QV: Viterbi Decoding &nbsp;<span class="text-base font-normal opacity-50">part (a), what cost marks</span>
+# QV: Viterbi Decoding &nbsp;<span class="text-base font-normal opacity-50">part (a), common mistakes</span>
 
 :: content ::
 
@@ -823,13 +682,7 @@ title: Q5 (a) - errors
 | **$\psi$ never written** | the backpointers *are* the answer to "which sequence". Reading the path off the largest $\delta$ in each column is a different algorithm, and it can return a path the model cannot walk. |
 | **Sum instead of max** | that is the forward algorithm. It answers "how likely is this model", not "which path", and the number comes out larger. |
 | **$b_j(x_t)$ kept inside the max** | the emission does not depend on $i$, so it factors out: $\big[\max_i \delta_{t-1}(i) * a_{ij}\big] * b_j(x_t)$. Inside, it is not wrong, but it hides which predecessor won. |
-| **Ending in a chosen state** | the paper said the sequence may end in either state, so the termination is a $\max$ over both. |
-
-</div>
-
-<div class="mt-4 rounded-xl border border-sky-200 bg-sky-50 px-5 py-2 text-sm">
-
-Writing the four $\delta$ values and nothing else earned about half. **The $\max(\cdot\ ,\cdot)$ pairs are the work**, and they are what the marker reads.
+| **Ending in a chosen state** | when the sequence may end in either state, the termination is a $\max$ over all states. |
 
 </div>
 
@@ -855,7 +708,7 @@ title: Q5 (b)
 
 <div class="rounded-xl border border-sky-300 bg-sky-50 px-4 py-3 text-sm">
 
-**(b)** A student ignores the transitions and picks the larger $b_j(x_t)$ at each frame. Which sequence, what probability, higher or lower? &nbsp;·&nbsp; **1 point**
+**(b)** Suppose you ignore the transitions and pick the larger $b_j(x_t)$ at each frame. Which sequence, what probability, higher or lower?
 
 </div>
 
@@ -893,7 +746,7 @@ title: Q5 &#40;c&#41;
 
 <div class="rounded-xl border border-sky-300 bg-sky-50 px-4 py-3 text-sm">
 
-**&#40;c&#41;** The transcript of an utterance is known. How do we use Viterbi for forced alignment? &nbsp;·&nbsp; **1 point**
+**&#40;c&#41;** The transcript of an utterance is known. How do we use Viterbi for forced alignment?
 
 </div>
 
@@ -919,16 +772,6 @@ Where to find it: **Lecture 5**, slide "Forced Alignment"
 
 <div v-click="1" class="mt-2 rounded-xl border border-rose-200 bg-rose-50 px-4 py-2 text-sm">
 
-**Earned nothing** — "Viterbi finds the best path, which is the alignment." That is a definition, not a procedure. The marks were in **building the model** and in **what the backtrace gives you**.
+**Common incomplete answer** — "Viterbi finds the best path, which is the alignment." That is a definition, not a procedure: the key steps are **building the transcript HMM** and **reading phone boundaries from the backtrace**.
 
 </div>
-
----
-layout: section
-title: Questions
-class: text-center
----
-
-# Learn More
-
-[Course Homepage](https://github.com/m-fakhry/DSAI-456-Speech) 

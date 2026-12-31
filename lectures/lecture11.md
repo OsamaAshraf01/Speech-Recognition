@@ -4,27 +4,14 @@ layout: cover
 colorSchema: light
 routerMode: hash
 transition: slide-left
-title: Speech (DSAI 456)
-author: Mohamed Ghalwash
-year: Fall 2026-2027
-venue: Zewail City
+title: Speech Recognition
 class: 'text-center'
 mdc: true
-lecture: 11 - EnCodec and VALL-E
-disableSlideNumbers: true
-slide_info: false
+lecture: 11 - EnCodec
 ---
 
-# Speech Recognition <br> (DSAI 456)
-## Lecture 11: EnCodec and VALL-E
-
-**Prof. Mohamed Ghalwash**
-<Email v="mghalwash@zewailcity.edu.eg" />
-_Zewail City University_
-
-:: note ::
-
-Lecture 11, Monday 14 December 2026.
+# Speech Recognition
+## Lecture 11: Neural Audio Codecs (EnCodec)
 
 ---
 layout: top-title
@@ -40,12 +27,11 @@ slide_info: true
 
 :: content ::
 
-**Objectives**: by the end of this lecture you should be able to say what bit rate and fidelity mean and work a bit rate out, explain how EnCodec turns sound into integers and back, say what each of its losses is for, and explain how VALL-E says new text in a voice it has never heard.
+**Objectives**: by the end of this lecture you should be able to say what bit rate and fidelity mean and work a bit rate out, explain how EnCodec turns sound into integers and back, and say what each of its losses is for.
 
 <div class="text-sm">
 
-- **Part 1, EnCodec**: the goal, bits, the architecture, vector quantization, residual quantization, the losses
-- **Part 2, VALL-E**: zero-shot voice cloning, the training, the two models
+- **EnCodec**: the goal, bits, the architecture, vector quantization, residual quantization, and the losses
 
 </div>
 
@@ -354,4 +340,4 @@ slide_info: true
 
 # Learn More
 
-[Course Homepage](https://github.com/m-fakhry/DSAI-456-Speech) · [Défossez et al. (2022): EnCodec](https://arxiv.org/abs/2210.13438) · [van den Oord et al. (2017): VQ-VAE](https://arxiv.org/abs/1711.00937) · [EnCodec code](https://github.com/facebookresearch/encodec)
+[Défossez et al. (2022): EnCodec](https://arxiv.org/abs/2210.13438) · [van den Oord et al. (2017): VQ-VAE](https://arxiv.org/abs/1711.00937) · [EnCodec code](https://github.com/facebookresearch/encodec)

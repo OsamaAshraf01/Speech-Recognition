@@ -4,28 +4,14 @@ layout: cover
 colorSchema: light
 routerMode: hash
 transition: slide-left
-title: Speech (DSAI 456)
-author: Mohamed Ghalwash
-year: Fall 2026-2027
-venue: Zewail City
+title: Speech Recognition
 class: 'text-center'
 mdc: true
 lecture: 3 - Spectral FE
-slide:
-  disableSlideNumbers: true
-  slide_info: false
 ---
 
-# Speech Recognition <br> (DSAI 456)
+# Speech Recognition
 ## Lecture 3: Spectral Front End
-
-**Prof. Mohamed Ghalwash**
-<Email v="mghalwash@zewailcity.edu.eg" />
-_Zewail City University_
-
-:: note ::
-
-Lecture 3, Monday 5 October 2026.
 
 ---
 layout: top-title
@@ -597,31 +583,6 @@ title: Summary
 Next week: how do we model the *sequence* of these vectors? Alignment, HMMs, the forward algorithm, and Viterbi.
 
 ---
-layout: top-title
-color: sky-light
-align: lt
-title: Lab 3
----
-
-:: title ::
-
-# Assignment 3: Build the Front End
-
-:: content ::
-
-In the lab you will build the pipeline from this lecture.
-
-1. **Frame and window** a recording yourself (NumPy only): check the frame count against the formula.
-2. **STFT and spectrogram**: compute the DFT per frame and compare with `librosa.stft`. It returns bins × frames and pads by default ( `center=False` and `n_fft=512`).
-3. **Mel filterbank**: build the triangular filters and apply them, then take the log.
-4. **MFCC**: keep 13 coefficients and add Δ and ΔΔ.
-5. **Explore**: vary the window length and the window type, and describe what changes.
-
-<AdmonitionType type='tip'>
-Reading: J&M Ch. 15.5.2–15.6 (windowing, DFT, mel filter bank and log, MFCC); review Ch. 15.4.5 from last week.
-</AdmonitionType>
-
----
 layout: section
 title: Questions
 class: text-center
@@ -629,4 +590,4 @@ class: text-center
 
 # Learn More
 
-[Course Homepage](https://github.com/m-fakhry/DSAI-456-Speech) · [J&M Ch. 15](https://web.stanford.edu/~jurafsky/slp3/15.pdf) · [librosa: melspectrogram](https://librosa.org/doc/latest/generated/librosa.feature.melspectrogram.html) · [HuggingFace Audio Course](https://huggingface.co/learn/audio-course) · [Chrome Music Lab: Spectrogram](https://musiclab.chromeexperiments.com/Spectrogram/) · [But what is the Fourier Transform? A visual introduction](https://www.youtube.com/watch?v=spUNpyF58BY)
+[J&M Ch. 15](https://web.stanford.edu/~jurafsky/slp3/15.pdf) · [librosa: melspectrogram](https://librosa.org/doc/latest/generated/librosa.feature.melspectrogram.html) · [HuggingFace Audio Course](https://huggingface.co/learn/audio-course) · [Chrome Music Lab: Spectrogram](https://musiclab.chromeexperiments.com/Spectrogram/) · [But what is the Fourier Transform? A visual introduction](https://www.youtube.com/watch?v=spUNpyF58BY)

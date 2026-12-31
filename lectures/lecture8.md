@@ -4,28 +4,14 @@ layout: cover
 colorSchema: light
 routerMode: hash
 transition: slide-left
-title: Speech (DSAI 456)
-author: Mohamed Ghalwash
-year: Fall 2026-2027
-venue: Zewail City
+title: Speech Recognition
 class: 'text-center'
 mdc: true
 lecture: 8 - Encoders and the Conformer
-slide:
-  disableSlideNumbers: true
-  slide_info: false
 ---
 
-# Speech Recognition <br> (DSAI 456)
+# Speech Recognition
 ## Lecture 8: Encoders and the Conformer
-
-**Prof. Mohamed Ghalwash**
-<Email v="mghalwash@zewailcity.edu.eg" />
-_Zewail City University_
-
-:: note ::
-
-Lecture 8, Monday 23 November 2026.
 
 ---
 layout: top-title
@@ -483,7 +469,7 @@ Both are in the published paper and they do not agree. One honest reading is tha
 </div>
 
 <AdmonitionType type='important'>
-This is the habit the final exam asks for. Read the table, not the sentence above it. When they disagree, say so, and say which experiment would settle it.
+Read the table, not the sentence above it. When they disagree, say so, and say which experiment would settle it.
 </AdmonitionType>
 
 </template>
@@ -581,4 +567,4 @@ class: text-center
 
 # Learn More
 
-[Course Homepage](https://github.com/m-fakhry/DSAI-456-Speech) · [Gulati et al. (2020): Conformer](https://arxiv.org/abs/2005.08100) · [Rekesh et al. (2023): Fast Conformer](https://arxiv.org/abs/2305.05084) · [Chan et al. (2016): Listen, Attend and Spell](https://arxiv.org/abs/1508.01211) · [NVIDIA NeMo ASR models](https://docs.nvidia.com/nemo-framework/user-guide/latest/nemotoolkit/asr/models.html) · [HuggingFace Audio Course: ASR architectures](https://huggingface.co/learn/audio-course/chapter3/introduction)
+[Gulati et al. (2020): Conformer](https://arxiv.org/abs/2005.08100) · [Rekesh et al. (2023): Fast Conformer](https://arxiv.org/abs/2305.05084) · [Chan et al. (2016): Listen, Attend and Spell](https://arxiv.org/abs/1508.01211) · [NVIDIA NeMo ASR models](https://docs.nvidia.com/nemo-framework/user-guide/latest/nemotoolkit/asr/models.html) · [HuggingFace Audio Course: ASR architectures](https://huggingface.co/learn/audio-course/chapter3/introduction)

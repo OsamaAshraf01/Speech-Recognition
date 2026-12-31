@@ -4,28 +4,14 @@ layout: cover
 colorSchema: light
 routerMode: hash
 transition: slide-left
-title: Speech (DSAI 456)
-author: Mohamed Ghalwash
-year: Fall 2026-2027
-venue: Zewail City
+title: Speech Recognition
 class: 'text-center'
 mdc: true
 lecture: 2 - Foundations
-slide:
-  disableSlideNumbers: true
-  slide_info: false
 ---
 
-# Speech Recognition <br> (DSAI 456)
+# Speech Recognition
 ## Lecture 2: Foundations
-
-**Prof. Mohamed Ghalwash**
-<Email v="mghalwash@zewailcity.edu.eg" />
-_Zewail City University_
-
-:: note ::
-
-Lecture 2, Monday 28 September 2026.
 
 ---
 layout: top-title
@@ -492,29 +478,6 @@ title: Summary
 Next week: how a spectrogram is actually computed — DFT, FFT, windowing, and the mel scale.
 
 ---
-layout: top-title
-color: sky-light
-align: lt
-title: Assignment 2
----
-
-:: title ::
-
-# Assignment 2: Due Next Week
-
-:: content ::
-
-Go back to **your own Assignment 1 recording** (the sentence you recorded and computed WER on).
-
-1. **Plot it**: Mark voiced vs. unvoiced regions.
-2. **Measure formants**: pick 2–3 vowels, measure F1/F2 with Praat; librosa has no formant tracker.
-3. **Annotate a spectrogram** by hand — mark formant bands, bursts, and silence.
-4. **Degrade it**, re-run each version through your Assignment 1 ASR system, and recompute WER. First resample your recording (probably 44.1/48 kHz) to 16 kHz.
-   - **Downsample** 16k → 8k → 4k.
-   - **Requantize** 16 → 8 → 4 bit.
-5. **Report**: plot WER vs. sampling rate / bit depth. Where does degradation become *audible*, and where does the ASR system actually *break*? Do those points coincide?
-
----
 layout: section
 title: Questions
 class: text-center
@@ -522,4 +485,4 @@ class: text-center
 
 # Learn More
 
-[Course Homepage](https://github.com/m-fakhry/DSAI-456-Speech) · [J&M Ch. 15](https://web.stanford.edu/~jurafsky/slp3/15.pdf) · [WASP](https://www.speechandhearing.net/laboratory/webtools.php) · [Chrome Music Lab: Spectrogram](https://musiclab.chromeexperiments.com/Spectrogram/)
+[J&M Ch. 15](https://web.stanford.edu/~jurafsky/slp3/15.pdf) · [WASP](https://www.speechandhearing.net/laboratory/webtools.php) · [Chrome Music Lab: Spectrogram](https://musiclab.chromeexperiments.com/Spectrogram/)

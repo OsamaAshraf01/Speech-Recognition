@@ -4,28 +4,14 @@ layout: cover
 colorSchema: light
 routerMode: hash
 transition: slide-left
-title: Speech (DSAI 456)
-author: Mohamed Ghalwash
-year: Fall 2026-2027
-venue: Zewail City
+title: Speech Recognition
 class: 'text-center'
 mdc: true
 lecture: 5 - Viterbi/GMM
-slide:
-  disableSlideNumbers: true
-  slide_info: false
 ---
 
-# Speech Recognition <br> (DSAI 456)
+# Speech Recognition
 ## Lecture 5: Viterbi and Gaussian Mixture Models
-
-**Prof. Mohamed Ghalwash**
-<Email v="mghalwash@zewailcity.edu.eg" />
-_Zewail City University_
-
-:: note ::
-
-Lecture 5, Monday 26 October 2026.
 
 ---
 layout: top-title
@@ -358,7 +344,7 @@ title: Activity - bug hunt
 
 <div class="text-sm">
 
-`delta[t, j]` and `psi[t, j]` (the best predecessor of state `j` at time `t`) are filled for *salaam*. States: 0 = /s/, 1 = /a/; the word ends in the last state, `N - 1`. **Only one backtrace is correct.** Vote in Slido.
+`delta[t, j]` and `psi[t, j]` (the best predecessor of state `j` at time `t`) are filled for *salaam*. States: 0 = /s/, 1 = /a/; the word ends in the last state, `N - 1`. **Only one backtrace is correct.**
 
 </div>
 
@@ -711,30 +697,6 @@ title: Who belongs where
 - **Right**: in real data the labels are **hidden**. Nobody tells us which group a frame came from.
 
 ---
-layout: top-title
-color: sky-light
-align: lt
-title: Lab 5
----
-
-:: title ::
-
-# Assignment 5: Viterbi and GMMs
-
-:: content ::
-
-<div class="text-sm">
-
-1. **Implement** Viterbi in NumPy, in the **log domain**, for the *salaam* model. Reproduce $\delta_4(a) = 0.0512$ and the path s | a a a.
-2. **Verify** with `hmmlearn.hmm.CategoricalHMM.decode(..., algorithm="viterbi")`, and against brute force by listing every alignment. Would brute force catch bug B from Activity 3?
-
-</div>
-
-<AdmonitionType type='tip'>
-Report the hardware you used and the wall-clock time for any timing or fitting experiment.
-</AdmonitionType>
-
----
 layout: section
 title: Questions
 class: text-center
@@ -742,4 +704,4 @@ class: text-center
 
 # Learn More
 
-[Course Homepage](https://github.com/m-fakhry/DSAI-456-Speech) · [Rabiner (1989): A Tutorial on Hidden Markov Models](https://ieeexplore.ieee.org/document/18626) · [J&M: Appendix A, Hidden Markov Models](https://web.stanford.edu/~jurafsky/slp3/A.pdf) · [scikit-learn: Gaussian mixture models](https://scikit-learn.org/stable/modules/mixture.html) · [Montreal Forced Aligner](https://montreal-forced-aligner.readthedocs.io) · [hmmlearn](https://hmmlearn.readthedocs.io)
+[Rabiner (1989): A Tutorial on Hidden Markov Models](https://ieeexplore.ieee.org/document/18626) · [J&M: Appendix A, Hidden Markov Models](https://web.stanford.edu/~jurafsky/slp3/A.pdf) · [scikit-learn: Gaussian mixture models](https://scikit-learn.org/stable/modules/mixture.html) · [Montreal Forced Aligner](https://montreal-forced-aligner.readthedocs.io) · [hmmlearn](https://hmmlearn.readthedocs.io)

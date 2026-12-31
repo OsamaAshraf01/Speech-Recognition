@@ -4,28 +4,14 @@ layout: cover
 colorSchema: light
 routerMode: hash
 transition: slide-left
-title: Speech (DSAI 456)
-author: Mohamed Ghalwash
-year: Fall 2026-2027
-venue: Zewail City
+title: Speech Recognition
 class: 'text-center'
 mdc: true
 lecture: 4 - Alignment
-slide:
-  disableSlideNumbers: true
-  slide_info: false
 ---
 
-# Speech Recognition <br> (DSAI 456)
+# Speech Recognition
 ## Lecture 4: Alignment and Hidden Markov Models
-
-**Prof. Mohamed Ghalwash**
-<Email v="mghalwash@zewailcity.edu.eg" />
-_Zewail City University_
-
-:: note ::
-
-Lecture 4, Monday 12 October 2026.
 
 ---
 layout: top-title
@@ -45,11 +31,6 @@ title: Today
 - **The alignment problem**: frames vs. labels
 - **Hidden Markov models**: states, transitions, emissions, the two assumptions
 - **The forward algorithm**: summing over every alignment at once
-
-
-<!--
-Slido: create one event with 3 polls (free plan limit): (1) open text "frame where /l/ starts", (2) multiple choice "how many alignments", (3) multiple choice "bug hunt A/B/C/D".
--->
 
 ---
 layout: top-title
@@ -120,7 +101,7 @@ Open <a href="./spectrogram.html" target="_blank"><strong>Spectrogram Compare</s
 
 1. **Record**: press <kbd>1</kbd>, say it at normal speed, press <kbd>Space</kbd>. Press <kbd>2</kbd> and say it **very slowly**. Both plates share one frame ruler (1 frame = 10 ms).
 2. **Compare**: how many frames did each version take? Which sounds stretched the most?
-3. **Align**: look at plate A. In Slido, type the **frame number where /l/ starts**.
+3. **Align**: look at plate A and estimate the **frame number where /l/ starts**.
 
 </div>
 
@@ -377,7 +358,6 @@ Choose the 119 switch points among the 299 gaps between frames: $\binom{299}{119
 </v-click>
 
 <!--
-Slido poll 2 (multiple choice): 10^4, 10^15, 10^40, 10^86.
 Counting: choose the 119 frame boundaries where the state changes, out of the 299 gaps between frames: C(299, 119). A single 3-phone word (9 states) already has C(299, 8) ≈ 1.4 × 10^15.
 -->
 
@@ -559,7 +539,7 @@ title: Activity - bug hunt
 
 :: content ::
 
-One step of the recursion in NumPy (`alpha` is a vector over states, `A[i, j]` $= a_{ij}$, `B[state, symbol]`). **Only one is correct.** Vote in Slido, then explain your choice to a neighbour.
+One step of the recursion in NumPy (`alpha` is a vector over states, `A[i, j]` $= a_{ij}$, `B[state, symbol]`). **Only one is correct.**
 
 ```python
 alpha[t] = (alpha[t-1] @ A) * B[:, x[t]]                   # A
@@ -581,10 +561,6 @@ alpha[t] = (A @ alpha[t-1]) * B[:, x[t]]                   # D
 <style>
 .slidev-code { font-size: 1.1rem !important; line-height: 1.7 !important; }
 </style>
-
-<!--
-Slido poll 3 (multiple choice): A, B, C, D. All four values were computed on the worked example.
--->
 
 ---
 layout: top-title
@@ -643,29 +619,7 @@ title: Summary
 Next lecture: the **best** alignment (Viterbi, forced alignment), and $b_j(x)$ for a real 39-dimensional MFCC vector (GMMs).
 
 <AdmonitionType type='important'>
-<strong>Project proposal</strong> is due this week. Reading: Rabiner (1989).
-</AdmonitionType>
-
----
-layout: top-title
-color: sky-light
-align: lt
-title: Lab 4
----
-
-:: title ::
-
-# Assignment 4: The Forward Algorithm
-
-:: content ::
-
-1. **Implement** the forward algorithm in NumPy, in the **log domain**, for the *salaam* model from the slides. Reproduce the trellis: $\alpha_4(a) = 0.0704$ for $X = (h, v, h, v)$.
-2. **Verify** with `hmmlearn.hmm.CategoricalHMM`. Its `score` sums over **all** end states ($\log 0.0736$), so compare it with $\sum_j \alpha_T(j)$.
-3. **Brute force**: list all alignments for growing $T$, check that they sum to $\alpha_T(a)$, and time both methods.
-4. **Extend**: give each phone 3 states and plot the duration distribution of /s/.
-
-<AdmonitionType type='tip'>
-Report the hardware you used and the wall-clock time for any timing experiment.
+Reading: Rabiner (1989).
 </AdmonitionType>
 
 ---
@@ -676,4 +630,4 @@ class: text-center
 
 # Learn More
 
-[Course Homepage](https://github.com/m-fakhry/DSAI-456-Speech) · [Rabiner (1989): A Tutorial on Hidden Markov Models](https://ieeexplore.ieee.org/document/18626) · [J&M: Appendix A, Hidden Markov Models](https://web.stanford.edu/~jurafsky/slp3/A.pdf) · [hmmlearn](https://hmmlearn.readthedocs.io) · [Google Colab](https://colab.research.google.com)
+[Rabiner (1989): A Tutorial on Hidden Markov Models](https://ieeexplore.ieee.org/document/18626) · [J&M: Appendix A, Hidden Markov Models](https://web.stanford.edu/~jurafsky/slp3/A.pdf) · [hmmlearn](https://hmmlearn.readthedocs.io)

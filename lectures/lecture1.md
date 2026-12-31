@@ -1,35 +1,17 @@
 ---
 theme: neversink
 layout: cover
-# color: navy
 colorSchema: light
 routerMode: hash
 transition: slide-left
-title: Speech (DSAI 456) # Why Speech Recognition
-# neversink_string: DSAI 456, Lecture 1
-author: Mohamed Ghalwash
-year: Fall 2026-2027
-venue: Zewail City
+title: Speech Recognition
 class: 'text-center'
 mdc: true
-lecture: 1- Speech System
-slide:
-  disableSlideNumbers: false
-  slide_info: false
-disableSlideNumbers: true
-slide_info: false
+lecture: 1 - Speech System
 ---
 
-# Speech Recognition <br> (DSAI 456)
-## Lecture 1: What is Speech System?
-
-**Prof. Mohamed Ghalwash**  
-<Email v="mghalwash@zewailcity.edu.eg" />
-_Zewail City University_  
-
-:: note ::
-
-Lecture 1, Monday 21 September 2026
+# Speech Recognition
+## Lecture 1: What is a Speech System?
 
 ---
 layout: top-title
@@ -48,7 +30,6 @@ title: Today
 
 - Problem: What does the machine actually receive, and why is turning it into text hard?
 - Measurement: What is WER, what does it hide, and when is it the wrong metric?
-- Course: How is this course run, and what does the project ask of you?
 
 ---
 layout: grid-cards
@@ -290,7 +271,7 @@ title: What WER hides
 
 - **CER is often the fairer metric.** For morphologically rich languages, one wrong affix destroys a whole word under WER. Character error rate degrades more gracefully and is standard for Arabic work.
 
-- **The average hides the tail.** A 7% WER over a corpus can be 3% for the men reading news and 30% for one dialect speaker. Your project must report per-speaker and per-condition breakdowns.
+- **The average hides the tail.** A 7% WER over a corpus can be 3% for the men reading news and 30% for one dialect speaker. Always report per-speaker and per-condition breakdowns.
 
 </v-clicks>
 
@@ -314,37 +295,3 @@ title: Summary
 - A leaderboard number describes a corpus, not a language and not your users. Ask what was spoken, by whom, and what the model had already seen.
 
 Next week: the acoustics. Formants, sampling, quantization, framing, F0 and intensity.
-
----
-layout: top-title
-color: sky-light
-align: lt
-title: Before next week
----
-
-:: title ::
-
-# Before We Meet Again
-
-:: content ::
-
-1. **Browse the [Open ASR Leaderboard](https://huggingface.co/spaces/hf-audio/open_asr_leaderboard).** Pick the top system and write down, in one sentence each, which corpus its headline number comes from and which population that corpus represents.
-
-2. **Record 30 seconds of yourself** on your phone, in Arabic, speaking the way you speak to a friend rather than to a microphone. Run it through any free ASR system. Compute the WER by hand.
-
-3. **Bring one failure.** One error the system made that a human listener would not have made, and one sentence on why you think it happened.
-
-<AdmonitionType type='tip'>
-Start thinking about teams now. The proposal is due in week 4, and the teams that go looking for a real problem early are the ones that end up with something worth demoing.
-</AdmonitionType>
-
----
-layout: section
-# color: navy
-title: Questions
-class: text-center
----
-
-# Learn More
-
-[Course Homepage](https://github.com/m-fakhry/DSAI-456-Speech)

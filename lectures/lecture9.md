@@ -4,27 +4,14 @@ layout: cover
 colorSchema: light
 routerMode: hash
 transition: slide-left
-title: Speech (DSAI 456)
-author: Mohamed Ghalwash
-year: Fall 2026-2027
-venue: Zewail City
+title: Speech Recognition
 class: 'text-center'
 mdc: true
 lecture: 9 - Transducer and Whisper
-disableSlideNumbers: true
-slide_info: false
 ---
 
-# Speech Recognition <br> (DSAI 456)
+# Speech Recognition
 ## Lecture 9: The Transducer, and Weak Supervision at Scale
-
-**Prof. Mohamed Ghalwash**
-<Email v="mghalwash@zewailcity.edu.eg" />
-_Zewail City University_
-
-:: note ::
-
-Lecture 9, Monday 30 November 2026.
 
 ---
 layout: top-title
@@ -44,7 +31,6 @@ slide_info: true
 
 <div class="text-sm">
 
-- **Quiz** (20 min)
 - **Part 1, Causality and the Transducer**: masks, chunks, the prediction network
 - **Part 2, Why Labels Are the Bottleneck**: three kinds of supervision, and how many hours there are
 - **Part 3, Whisper's Data**: the filters, and what they throw away
@@ -56,17 +42,6 @@ slide_info: true
 <AdmonitionType type='important'>
 Two questions in one lecture. The first finishes the alignment story: what head goes on the encoder? The second changes the subject: where do the labels come from at all?
 </AdmonitionType>
-
----
-layout: section
-title: Quiz
-class: text-center
-slide_info: true
----
-
-# Quiz
-
-## 20 minutes
 
 ---
 layout: top-title
@@ -608,4 +583,4 @@ slide_info: true
 
 # Learn More
 
-[Course Homepage](https://github.com/m-fakhry/DSAI-456-Speech) · [Radford et al. (2023): Whisper](https://arxiv.org/abs/2212.04356) · [Graves (2012): Sequence Transduction with RNNs](https://arxiv.org/abs/1211.3711) · [Koenecke et al. (2024): Careless Whisper](https://arxiv.org/abs/2402.08021) · [Noroozi et al. (2023): Stateful Conformer](https://arxiv.org/abs/2312.17279) · [OpenAI Whisper code](https://github.com/openai/whisper) · [HuggingFace Audio Course: Whisper](https://huggingface.co/learn/audio-course/chapter5/introduction)
+[Radford et al. (2023): Whisper](https://arxiv.org/abs/2212.04356) · [Graves (2012): Sequence Transduction with RNNs](https://arxiv.org/abs/1211.3711) · [Koenecke et al. (2024): Careless Whisper](https://arxiv.org/abs/2402.08021) · [Noroozi et al. (2023): Stateful Conformer](https://arxiv.org/abs/2312.17279) · [OpenAI Whisper code](https://github.com/openai/whisper) · [HuggingFace Audio Course: Whisper](https://huggingface.co/learn/audio-course/chapter5/introduction)

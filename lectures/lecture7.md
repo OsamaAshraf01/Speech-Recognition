@@ -4,28 +4,14 @@ layout: cover
 colorSchema: light
 routerMode: hash
 transition: slide-left
-title: Speech (DSAI 456)
-author: Mohamed Ghalwash
-year: Fall 2026-2027
-venue: Zewail City
+title: Speech Recognition
 class: 'text-center'
 mdc: true
 lecture: 7 - CTC
-slide:
-  disableSlideNumbers: true
-  slide_info: false
 ---
 
-# Speech Recognition <br> (DSAI 456)
+# Speech Recognition
 ## Lecture 7: Connectionist Temporal Classification (CTC)
-
-**Prof. Mohamed Ghalwash**
-<Email v="mghalwash@zewailcity.edu.eg" />
-_Zewail City University_
-
-:: note ::
-
-Lecture 7, Monday 16 November 2026.
 
 ---
 layout: top-title
@@ -800,4 +786,4 @@ class: text-center
 
 # Learn More
 
-[Course Homepage](https://github.com/m-fakhry/DSAI-456-Speech) · <a href="./ctc.html" target="_blank">CTC Lab</a> · [Graves et al. (2006): Connectionist Temporal Classification](https://www.cs.toronto.edu/~graves/icml_2006.pdf) · [Hannun (2017): Sequence Modeling with CTC](https://distill.pub/2017/ctc/) · [PyTorch: CTCLoss](https://docs.pytorch.org/docs/stable/generated/torch.nn.CTCLoss.html) · [Rabiner (1989): A Tutorial on Hidden Markov Models](https://ieeexplore.ieee.org/document/18626) · [HuggingFace Audio Course: CTC architectures](https://huggingface.co/learn/audio-course/chapter3/ctc)
+<a href="./ctc.html" target="_blank">CTC Lab</a> · [Graves et al. (2006): Connectionist Temporal Classification](https://www.cs.toronto.edu/~graves/icml_2006.pdf) · [Hannun (2017): Sequence Modeling with CTC](https://distill.pub/2017/ctc/) · [PyTorch: CTCLoss](https://docs.pytorch.org/docs/stable/generated/torch.nn.CTCLoss.html) · [Rabiner (1989): A Tutorial on Hidden Markov Models](https://ieeexplore.ieee.org/document/18626) · [HuggingFace Audio Course: CTC architectures](https://huggingface.co/learn/audio-course/chapter3/ctc)

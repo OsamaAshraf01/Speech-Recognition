@@ -4,28 +4,14 @@ layout: cover
 colorSchema: light
 routerMode: hash
 transition: slide-left
-title: Speech (DSAI 456)
-author: Mohamed Ghalwash
-year: Fall 2026-2027
-venue: Zewail City
+title: Speech Recognition
 class: 'text-center'
 mdc: true
 lecture: 10 - Course Recap
-slide:
-  disableSlideNumbers: true
-  slide_info: false
 ---
 
-# Speech Recognition <br> (DSAI 456)
+# Speech Recognition
 ## Lecture 10: Course Recap
-
-**Prof. Mohamed Ghalwash**
-<Email v="mghalwash@zewailcity.edu.eg" />
-_Zewail City University_
-
-:: note ::
-
-Lecture 10, Monday 7 December 2026.
 
 ---
 layout: top-title-two-cols
@@ -272,13 +258,3 @@ Foundations make $X$. The alignment problem is what every model after it answers
 </div>
 
 </div>
-
----
-layout: section
-title: Questions
-class: text-center
----
-
-# Learn More
-
-[Course Homepage](https://github.com/m-fakhry/DSAI-456-Speech)
