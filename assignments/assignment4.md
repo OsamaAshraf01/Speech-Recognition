@@ -1,7 +1,5 @@
 # Assignment 4
 
-Due next week. Graded.
-
 Reading: Rabiner (1989), Sections II and III.A (the elements of an HMM, the three problems, the forward procedure); J&M 3rd ed., Appendix A.1–A.3.
 
 Use the *salaam* model from Lecture 4: two states /s/ → /a/, start in /s/ ($\pi = (1, 0)$), stay in /s/ with probability 0.5, never leave /a/, and emissions /s/: $P(h) = 0.8$, $P(v) = 0.2$; /a/: $P(h) = 0.2$, $P(v) = 0.8$.
@@ -23,5 +21,3 @@ Use the *salaam* model from Lecture 4: two states /s/ → /a/, start in /s/ ($\p
    - Score each recording with both models. Which model wins for each recording, and by how much ($\log P$ difference)?
 
 6. **Duration.** The coin (stay with probability 0.5) expects each phone to last about 2 frames. Count how many frames each phone really lasts in your recordings. Set the stay probability to $1 - 1/d$, where $d$ is that average length, and repeat Task 5. How does the margin between the two models change, and why?
-
-Submit one notebook. Report the hardware you used and the wall-clock time for Task 3.

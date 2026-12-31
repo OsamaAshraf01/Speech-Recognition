@@ -1,6 +1,4 @@
-# Assignment 1 
-
-Due next week
+# Assignment 1
 
 1. Browse the [Open ASR Leaderboard](https://huggingface.co/spaces/hf-audio/open_asr_leaderboard). Pick the top system and write down, in one sentence each, which corpus its headline number comes from and which population that corpus represents.
 

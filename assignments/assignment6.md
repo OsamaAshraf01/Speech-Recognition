@@ -1,7 +1,5 @@
 # Assignment 6
 
-Due 27 Nov. Graded.
-
 ### Reading: 
 
 Rabiner (1989), Problems 2 and 3 and the section on continuous mixture densities; the scikit-learn user guide on [Gaussian mixture models](https://scikit-learn.org/stable/modules/mixture.html).
@@ -22,11 +20,9 @@ Use the Activity 6 cards and your own recordings. Compute features as in Assignm
    - Plot $c_1$ against $c_2$ for the frames of both vowels, with the contours of the 2-component model of each vowel on top. Do the two vowels overlap?
    - Repeat with `covariance_type="full"` for $M = 2$ only. Does the accuracy change? Connect your answer to the diagonal vs. full covariance slide from the lecture.
 
-3. **Forced alignment** (demonstrated at the start of the lab). Run [Montreal Forced Aligner](https://montreal-forced-aligner.readthedocs.io) on a recording of *salaam* (your own voice, or a classmate's with their consent). MFA writes its output as a TextGrid, a plain-text file that lists each word and phone with its start and end time. Read it in Python with the `textgrid` package (`pip install textgrid`), then use `librosa` to plot the waveform and spectrogram with the phone boundaries drawn as vertical lines.
-   - Where does /l/ start? Compare it with the class's Slido guesses from Lecture 4 (Activity 1).
+3. **Forced alignment.** Run [Montreal Forced Aligner](https://montreal-forced-aligner.readthedocs.io) on a recording of *salaam*. MFA writes its output as a TextGrid, a plain-text file that lists each word and phone with its start and end time. Read it in Python with the `textgrid` package (`pip install textgrid`), then use `librosa` to plot the waveform and spectrogram with the phone boundaries drawn as vertical lines.
+   - Where does /l/ start? Compare it with human spectrogram guesses from Lecture 4 (Activity 1).
    - How long are /a/ and /aː/, in ms, and what is the ratio?
    - If MFA's Arabic model is not available in your version, align an English sentence instead (`english_mfa`) and compare a short and a long vowel.
 
-4. **Explore.** Open `lectures/public/trellis.html` (Trellis Lab) from the course repository in your browser. In the Sum vs Max tab, find your own pair of words that the forward score and the Viterbi score rank differently; do not use "Show me one". Report the observations and both words' settings, and explain in two sentences why the two scores disagree.
-
-Submit one notebook. Report the hardware you used and the wall-clock time for Task 2.
+4. **Explore.** Open `lectures/public/trellis.html` (Trellis Lab) in your browser. In the Sum vs Max tab, find your own pair of words that the forward score and the Viterbi score rank differently; do not use "Show me one". Report the observations and both words' settings, and explain in two sentences why the two scores disagree.

@@ -1,7 +1,5 @@
 # Assignment 7
 
-Due Dec 11th. Graded.
-
 ### Reading:
 
 [Graves et al. (2006), _Connectionist Temporal Classification_](https://www.cs.toronto.edu/~graves/icml_2006.pdf), Sections 3 and 4; [Hannun (2017), _Sequence Modeling with CTC_](https://distill.pub/2017/ctc/).
@@ -21,6 +19,4 @@ Use the scores from Lecture 7, Activity 3: three frames over the symbols (ε, s,
    - Report the greedy path, its score, and the share it carries of $P(\text{sa} \mid X)$.
    - Now make $T = 8$ random score columns over (ε, s, a) with a fixed seed. For each of the transcripts **sa**, **as**, **sas** and **ss**, report $-\log P(y \mid X)$ from your forward recursion. Which transcript wins? Does greedy decoding return that same transcript? Explain the disagreement, if any, in one sentence.
 
-4. **Explore.** Open `lectures/public/ctc.html` (CTC Lab) from the course repository in your browser. Find a set of scores where greedy decoding and the summed score pick **different** transcripts, and one where a double letter is lost because there is no ε between its copies. Report the scores and both outputs for each case, and explain in two sentences what the blank is doing.
-
-Submit one notebook.
+4. **Explore.** Open `lectures/public/ctc.html` (CTC Lab) in your browser. Find a set of scores where greedy decoding and the summed score pick **different** transcripts, and one where a double letter is lost because there is no ε between its copies. Report the scores and both outputs for each case, and explain in two sentences what the blank is doing.
